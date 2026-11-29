@@ -18,7 +18,7 @@ const l12 = {
     {
       t: 'Look at the residuals', b: ['Residual = actual − prediction: −30, +10, −10, +30. These are the mistakes still left.', 'The next tree is trained to predict these residuals, not the orders.'],
       n: 'Each new tree learns what the model so far gets wrong.',
-      s: { r0: T('−30', 0.35, 0, { z: 2.5, fs: 12.5, b: 1, c: 'coral' }), r1: T('+10', 2.15, 0, { z: 2.7, fs: 12.5, b: 1, c: 'coral' }), r2: T('−10', 3.95, 0, { z: 2.5, fs: 12.5, b: 1, c: 'coral' }), r3: T('+30', 5.75, 0, { z: 3.0, fs: 12.5, b: 1, c: 'coral' }) },
+      s: { r0: T('−30', 0.35, 0, { z: 3.7, fs: 12.5, b: 1, c: 'coral' }), r1: T('+10', 2.15, 0, { z: 4.2, fs: 12.5, b: 1, c: 'coral' }), r2: T('−10', 3.95, 0, { z: 3.7, fs: 12.5, b: 1, c: 'coral' }), r3: T('+30', 5.75, 0, { z: 5.2, fs: 12.5, b: 1, c: 'coral' }) },
     },
     {
       t: 'Add a small step', b: ['Suppose the new tree predicts the residuals exactly. We do not add them in full: we add a fraction, the learning rate (here 0.1).', 'New predictions: 107, 111, 109, 113. Each moved a little towards the truth.'],
@@ -464,29 +464,29 @@ const l15 = {
     {
       t: 'Raw orders are not features', b: ['The orders table has one row per order: customer, date, amount. A churn model needs one row per customer with numbers that describe behaviour.'],
       n: 'Feature engineering turns events into a customer profile.',
-      s: { raw: Cy('orders\none row per order', 0, 1.8, { c: 'blue', r: 0.8, h: 1.1, fs: 9.5 }), m: B('model', 8.4, 1.8, { c: 'brand', w: 1.3, d: 1.2, h: 1.0, fs: 12 }) },
+      s: { raw: Cy('orders', 0, 1.8, { c: 'blue', r: 0.8, h: 1.1, fs: 11, sub: 'one row per order' }), m: B('model', 8.4, 1.8, { c: 'brand', w: 1.3, d: 1.2, h: 1.0, fs: 12 }) },
     },
     {
       t: 'RFM: the classic trio', b: ['<b>Recency</b>: days since the last order. <b>Frequency</b>: orders in the last 90 days. <b>Monetary</b>: spend in the last 90 days.', 'These three explain a large share of churn in most retail businesses.'],
       n: 'All computed up to the cutoff date (P1.02).',
-      s: { ...Object.fromEntries([['recency', 'days since last order'], ['frequency', 'orders in 90 days'], ['monetary', 'spend in 90 days']].map(([k, t], i) => [k, Tl(t, 4.2, i * 1.4 + 0.4, { top: 1, c: 'green', w: 2.6, d: 1.0, fs: 9.5 })])) },
+      s: { ...Object.fromEntries([['recency', 'days since\nlast order'], ['frequency', 'orders in\n90 days'], ['monetary', 'spend in\n90 days']].map(([k, t], i) => [k, Tl(t, 4.2, i * 1.7 + 0.2, { top: 1, c: 'green', w: 3.0, d: 1.4, fs: 9.5 })])) },
       l: { a: L('raw', 'frequency', { flow: 1 }), b: L('frequency', 'm', { flow: 1, c: 'green' }) },
     },
     {
       t: 'Ratios, trends and calendar', b: ['Ratios capture change: orders in the last 30 days ÷ orders in the previous 60. Trends: is spend rising or falling? Calendar: is a festival coming, which day of the week, month end?', 'Dates are never fed in raw: they become days-since, day-of-week or festival flags.'],
       n: 'A falling order rate is often the earliest churn signal.',
-      s: { trend: Tl('order trend\n30 d ÷ previous 60 d', 4.2, 4.6, { top: 1, c: 'green', w: 2.6, d: 1.1, fs: 9 }), cal: Tl('festival in next\n30 days?', 4.2, 6.0, { top: 1, c: 'green', w: 2.6, d: 1.1, fs: 9 }) },
+      s: { trend: Tl('order trend\n30d ÷ prev 60d', 4.2, 5.3, { top: 1, c: 'green', w: 3.0, d: 1.4, fs: 9 }), cal: Tl('festival in\nnext 30 days?', 4.2, 7.0, { top: 1, c: 'green', w: 3.0, d: 1.4, fs: 9 }) },
     },
     {
       t: 'Encode categories', b: ['City or favourite category are text. One-hot encoding makes one 0/1 column per value. For high-cardinality columns (thousands of products), use grouping, frequency encoding or target encoding fitted inside cross-validation.'],
       n: 'Trees can split on integer codes; linear models need one-hot columns.',
-      s: { city: Tl('city → one-hot\nis_chennai, is_madurai…', 4.2, -1.2, { top: 1, c: 'amber', w: 2.8, d: 1.1, fs: 8.5 }) },
+      s: { city: Tl('city → one-hot\nis_chennai, …', 4.2, -1.5, { top: 1, c: 'amber', w: 3.0, d: 1.4, fs: 8.5 }) },
     },
     {
       t: 'Features that bite back', b: ['"Number of retention calls received" looks predictive, but calls are made because the customer was already at risk: it encodes the label. "Customer ID" lets a model memorise individuals.', 'Every feature needs a reason it would be known at prediction time and would generalise.'],
       n: 'If a single feature looks too good, suspect leakage (next lesson).',
       warn: true,
-      s: { bad1: Tl('retention calls received', 1.4, 5.2, { top: 1, c: 'coral', w: 2.6, d: 1.0, fs: 9, hl: 1 }), bad2: Tl('customer ID', 1.4, 6.6, { top: 1, c: 'coral', w: 2.0, d: 1.0, fs: 9.5, hl: 1 }) },
+      s: { bad1: Tl('retention calls\nreceived', 0.6, 5.3, { top: 1, c: 'coral', w: 2.6, d: 1.4, fs: 9, hl: 1 }), bad2: Tl('customer ID', 0.6, 7.0, { top: 1, c: 'coral', w: 2.6, d: 1.4, fs: 9.5, hl: 1 }) },
     },
   ],
   math: {
@@ -621,7 +621,7 @@ const l16 = {
       t: 'Target leakage', b: ['The model used "refund issued in the last 30 days". But many refunds were issued <i>after</i> the customer complained and left: the feature is partly a record of the churn itself.', 'In production, at prediction time, that information does not exist yet.'],
       n: 'Ask of every feature: when exactly is this value recorded?',
       clear: true,
-      s: { tl: S(5, 0, 10, 0.6, { c: 'slate', h: 0.05 }), cut: B('', 4.0, 0, { c: 'amber', w: 0.1, d: 1.1, h: 1.0, noshadow: 1 }), cl: T('prediction time', 4.0, -1.2, { z: 1.2, fs: 12, b: 1, c: 'amber' }), f1: Tl('last order', 1.6, 1.4, { top: 1, c: 'blue', w: 1.6, d: 0.9, fs: 9.5 }), f2: Tl('refund issued', 6.8, 1.4, { top: 1, c: 'coral', w: 1.8, d: 0.9, fs: 9.5, hl: 1 }) },
+      s: { tl: S(5, 0, 10, 0.6, { c: 'slate', h: 0.05 }), cut: B('', 4.0, 0, { c: 'amber', w: 0.1, d: 1.1, h: 1.0, noshadow: 1 }), cl: T('prediction time', 4.0, -1.2, { z: 1.2, fs: 12, b: 1, c: 'amber' }), f1: Tl('last order', 1.6, 1.6, { top: 1, c: 'blue', w: 2.0, d: 1.2, fs: 9.5 }), f2: Tl('refund\nissued', 6.8, 1.6, { top: 1, c: 'coral', w: 2.0, d: 1.4, fs: 9.5, hl: 1 }) },
     },
     {
       t: 'Train–test contamination', b: ['Scaling or imputing with statistics from all rows, then splitting, lets test data influence training. So does having the same customer in both train and test.', 'Fix: put preprocessing inside a Pipeline and split by customer (GroupKFold) or by time.'],

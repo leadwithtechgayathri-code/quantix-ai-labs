@@ -1,6 +1,6 @@
 {
   "name": "quantix-ai-labs",
-  "version": "1.4.0",
+  "version": "2.5.0",
   "private": true,
   "description": "Quantix AI Labs by ProDev Quantix: an interactive AI roadmap from foundations to agent harnesses.",
   "author": "Gayathridevi M (https://www.linkedin.com/in/gayathridevi-manojkumar)",
@@ -8,10 +8,11 @@
   "scripts": {
     "dev": "vite",
     "check": "node tools/check.mjs",
-    "build": "node tools/check.mjs && vite build",
+    "build": "node tools/check.mjs && node tools/notebooks.mjs && vite build",
     "build:single": "node tools/check.mjs && vite build --mode single",
     "preview": "vite preview",
-    "outputs": "node tools/dump.mjs | python3 tools/run.py"
+    "outputs": "node tools/dump.mjs | python3 tools/run.py",
+    "notebooks": "node tools/notebooks.mjs"
   },
   "devDependencies": {
     "vite": "^8.3.8",

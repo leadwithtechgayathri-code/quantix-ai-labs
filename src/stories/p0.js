@@ -15,9 +15,7 @@ const room = (o = {}) => ({
   wall: { k: 'slab', x: 3.8, y: -0.25, w: 8.8, d: 0.16, h: 2.0, c: 'violet' },
   scrA: B('', 1.5, -0.12, { z: 0.6, c: 'ink', w: 2.1, d: 0.08, h: 1.15, deco: 'dash', trend: o.trendA || 'up', noshadow: 1 }),
   scrB: B('', 6.1, -0.12, { z: 0.6, c: 'ink', w: 2.1, d: 0.08, h: 1.15, deco: 'dash', trend: o.trendB || 'up', noshadow: 1 }),
-  lA: T(o.labelA || 'Jones · GMV ₹1.42 Cr', 1.5, 0.15, { z: 2.35, fs: 12, b: 1, c: o.cA || 'teal' }),
-  lB: T(o.labelB || 'Finance · GMV ₹1.74 Cr', 6.1, 0.15, { z: 2.35, fs: 12, b: 1, c: o.cB || 'coral' }),
-  clock: O(3.8, -0.12, { z: 1.45, r: 0.22, c: 'slate', noshadow: 1 }),
+      clock: O(3.8, -0.12, { z: 1.45, r: 0.22, c: 'slate', noshadow: 1 }),
   table: B('', 3.8, 2.1, { c: 'amber', w: 4.4, d: 1.3, h: 0.55 }),
   lap1: B('', 2.6, 2.0, { z: 0.55, c: 'ink', w: 0.6, d: 0.06, h: 0.4, deco: 'screen', noshadow: 1 }),
   lap2: B('', 5.0, 2.0, { z: 0.55, c: 'ink', w: 0.6, d: 0.06, h: 0.4, deco: 'screen', noshadow: 1 }),
@@ -54,7 +52,7 @@ const pipeline = (after) => after ? {
   val: B('validate +\nde-duplicate', 2.6, 1.6, { c: 'teal', w: 1.4, d: 1.2, h: 0.8, fs: 9.5 }),
   def: B('KPI\ndefinitions', 4.9, 1.6, { c: 'teal', w: 1.3, d: 1.2, h: 0.8, fs: 9.5 }),
   rep: Tl('one report\nGMV ₹1.42 Cr', 7.4, 1.6, { c: 'green', w: 2.0, d: 1.3, fs: 10 }),
-  q: Tl('quarantine:\n1 file rejected', 3.0, 4.1, { c: 'coral', w: 1.9, d: 0.9, fs: 8.5 }),
+  q: Tl('quarantine:\n1 file rejected', 3.0, 4.1, { c: 'coral', w: 2.4, d: 1.3, fs: 8.5 }),
 } : trail();
 const pipelineL = (after) => after ? {
   p1: L('src', 'val', { flow: 1 }), p2: L('val', 'def', { flow: 1 }), p3: L('def', 'rep', { flow: 1, c: 'green' }),
@@ -78,7 +76,7 @@ const serverRoom = (mood = 'surprised') => {
   const o = { floor: S(3.4, 1.7, 7.4, 3.6, { c: 'slate' }), wall: { k: 'slab', x: 3.4, y: -0.25, w: 7.4, d: 0.16, h: 1.9, c: 'slate' } };
   for (let i = 0; i < 4; i++) o['r' + i] = B('', 0.6 + i * 1.3, 0.6, { c: 'blue', w: 0.8, d: 0.9, h: 1.5, deco: 'server' });
   o.scr = B('', 6.4, -0.12, { z: 0.8, c: 'ink', w: 1.4, d: 0.08, h: 0.8, deco: 'dash', trend: 'up', noshadow: 1 });
-  o.scl = T('GMV today +300%', 6.4, -0.6, { z: 1.95, fs: 12, b: 1, c: 'coral' });
+  o.scl = T('GMV today +300%', 6.4, -0.6, { z: 1.95, fs: 12, b: 1, c: 'coral', on: 1 });
   o.alarm = O(7.6, -0.12, { z: 1.7, r: 0.16, c: 'coral', hl: 1, noshadow: 1 });
   o.desk = B('', 5.2, 2.2, { c: 'amber', w: 1.4, d: 0.8, h: 0.55 });
   o.lap = B('', 5.2, 2.0, { z: 0.55, c: 'ink', w: 0.7, d: 0.06, h: 0.45, deco: 'screen', noshadow: 1 });
@@ -117,7 +115,7 @@ export default {
       body: ['Every Monday, Jones, the category manager, presents last week’s sales by category to the leadership team at ShopSense in Coimbatore.', 'Diwali is three weeks away. Today they must decide how much stock to order.'],
       note: 'The story starts with a decision people must make, not with data or a tool.',
       frames: [
-        { at: 0, mode: 'world', cut: true, s: room({ labelB: ' ', labelA: 'Weekly review · week 44' }), cap: 'Monday, 10 a.m. The weekly sales review at ShopSense.' },
+        { at: 0, mode: 'world', cut: true, s: room(), cap: 'Monday, 10 a.m. The weekly sales review at ShopSense.' },
         { at: 2400, s: { jones: { mood: 'happy', pose: 'wave' }, sj: Bub('Sarees are up 18%.\nLet’s order more for Diwali.', 0.4, 1.7, { z: 3.55, c: 'teal' }) }, cap: 'Jones presents: saree sales are up, so he wants to stock more for Diwali.' },
         { at: 5400, s: { sj: null, jones: { pose: '' }, head: { mood: 'happy' } }, cap: 'The head of category is ready to approve the order.' },
       ],
@@ -127,7 +125,7 @@ export default {
       body: ['The finance analyst puts up her report: GMV of ₹1.74 crore. Jones’s report says ₹1.42 crore for the same week.', 'The meeting turns into an argument about whose spreadsheet is right. No stock decision is made.'],
       note: 'The pain is concrete: a decision delayed and trust lost, because one word, GMV, means two things.',
       frames: [
-        { at: 0, mode: 'world', cut: true, s: room({ labelA: 'Jones · GMV ₹1.42 Cr', labelB: 'Finance · GMV ₹1.74 Cr' }), cap: 'The finance analyst shares her screen.' },
+        { at: 0, mode: 'world', cut: true, s: room(), cap: 'The finance analyst shares her screen.' },
         { at: 2200, s: { fin: { mood: 'surprised' }, sf: Bub('My GMV is ₹1.74 crore.\nYours is ₹1.42?', 5.4, 1.0, { z: 3.55, c: 'violet' }) }, cap: 'Same week, same company, two different GMV numbers.' },
         { at: 5000, mode: 'phone', device: { q: 'GMV · week 44', rows: TWO, meta: 'Two reports for the same week' }, cap: 'A gap of ₹32 lakh that nobody can explain.' },
         { at: 8200, mode: 'world', s: { sf: null, jones: { mood: 'frustrated' }, fin: { mood: 'frustrated' }, head: { mood: 'worried' }, sh: Bub('Come back when you agree.', 3.8, 1.0, { z: 3.25, c: 'blue' }) }, cap: 'The meeting ends without a decision. Diwali is getting closer.' },
@@ -171,7 +169,7 @@ export default {
       body: ['Next Monday both screens show ₹1.42 crore, with cancellations listed beside it. The review takes ten minutes and ends with a decision: order 25% more cotton sarees for Diwali.', 'The project’s success metric: every KPI matches a reference calculation to the rupee.'],
       note: 'Every story ends on a business outcome and a measurable target. The figures here are illustrative.',
       frames: [
-        { at: 0, mode: 'world', cut: true, s: room({ labelA: 'Jones · GMV ₹1.42 Cr', labelB: 'Finance · GMV ₹1.42 Cr', cB: 'green', cA: 'green', jones: 'happy', fin: 'happy' }), cap: 'Next Monday. Both screens show the same number.' },
+        { at: 0, mode: 'world', cut: true, s: room({ jones: 'happy', fin: 'happy' }), cap: 'Next Monday. Both teams open the same report.' },
         { at: 2400, s: { fin: { mood: 'relieved' }, sf: Bub('Same GMV. Cancels are\nlisted separately. Agreed.', 5.4, 1.0, { z: 3.55, c: 'violet' }) }, cap: 'The finance analyst agrees: the definitions are written down and tested.' },
         { at: 5200, s: { sf: null, head: { mood: 'happy' }, sh: Bub('Order 25% more cotton\nsarees for Diwali.', 3.8, 1.0, { z: 3.25, c: 'green' }), jones: { mood: 'excited', pose: 'wave' } }, cap: 'Ten minutes later, the decision is made.' },
         { at: 8000, s: { sh: { t: 'Every KPI matches the\nreference to the rupee.' } }, cap: 'Success metric for the project: KPIs match a reference calculation to the rupee.' },

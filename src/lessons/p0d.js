@@ -299,7 +299,7 @@ const l18 = {
       t: 'Different samples, different answers', b: ['Draw several samples of 400 orders and each gives a slightly different mean: ₹1,512, ₹1,468, ₹1,535 …', 'The estimate itself is random. We need to know how much it wobbles.'],
       n: 'This wobble is sampling variability. It shrinks as samples grow.',
       clear: true,
-      s: mg(bars('m', [1.2, 2.0, 2.8, 2.2, 1.0], { x: 0, y: 0, dx: 0.9, w: 0.65, d: 0.65, c: 'amber' }), { ml: T('means of many samples of 400', 0.2, -2.4, { z: 3.4, fs: 12.5, b: 1 }), m0: { sub: '₹1,420' }, m2: { sub: '₹1,500' }, m4: { sub: '₹1,580' } }),
+      s: mg(bars('m', [1.2, 2.0, 2.8, 2.2, 1.0], { x: 0, y: 0, dx: 1.3, w: 0.65, d: 0.65, c: 'amber' }), { ml: T('means of many samples of 400', 0.2, -2.4, { z: 3.4, fs: 12.5, b: 1 }), m0: { sub: '₹1,420' }, m2: { sub: '₹1,500' }, m4: { sub: '₹1,580' } }),
     },
     {
       t: 'The standard error', b: ['The sample means form their own distribution, centred on the true mean. Its spread is the standard error: <code>SE = s / √n</code>.', 'With s = ₹800 and n = 400, SE = 800 / 20 = <b>₹40</b>.'],
@@ -309,7 +309,7 @@ const l18 = {
     {
       t: 'A 95% confidence interval', b: ['Mean ± 1.96 × SE. With a sample mean of ₹1,512: 1,512 ± 78.4, so <b>₹1,434 to ₹1,590</b>.', 'Read it as: the method we used captures the true mean in 95% of samples.'],
       n: 'Always report an estimate with its interval. "₹1,512" alone hides the uncertainty.',
-      s: { ci: S(1.8, 1.2, 3.4, 0.3, { c: 'green', h: 0.08 }), cil: T('95% CI: ₹1,434 – ₹1,590', 1.8, 2.3, { fs: 12.5, b: 1, c: 'green' }), sel: null },
+      s: { ci: S(2.6, 2.0, 4.4, 0.3, { c: 'green', h: 0.08 }), cil: T('95% CI: ₹1,434 – ₹1,590', 2.6, 3.0, { fs: 12.5, b: 1, c: 'green' }), sel: null },
     },
     {
       t: 'Mean or median?', b: ['Order values are skewed (P0.17). A few huge orders inflate the mean; the median shows the typical order.', 'Report both when they differ much, and say which one a KPI uses.'],
@@ -435,7 +435,7 @@ const l19 = {
     {
       t: 'Split traffic at random', b: ['ShopSense tests a one-page checkout (B) against the current checkout (A). Visitors are randomly assigned, 10,000 to each.', 'Randomisation makes the groups alike in every other way, so a difference can be credited to the change.'],
       n: 'Decide the metric (conversion) and sample size before starting.',
-      s: { door: B('random\nsplit', 0, 1.6, { c: 'slate', w: 1.2, d: 1.2, h: 0.8, fs: 10 }), A: B('A · current\n10,000 visitors', 3.6, 0, { c: 'blue', w: 2.0, d: 1.2, h: 0.6, fs: 10 }), Bv: B('B · one-page\n10,000 visitors', 3.6, 3.2, { c: 'violet', w: 2.0, d: 1.2, h: 0.6, fs: 10 }) },
+      s: { door: B('random\nsplit', 0, 1.6, { c: 'slate', w: 1.2, d: 1.2, h: 0.8, fs: 10 }), A: B('A · current\n10,000 visitors', 3.8, 0, { c: 'blue', w: 2.6, d: 1.6, h: 0.6, fs: 10 }), Bv: B('B · one-page\n10,000 visitors', 3.8, 3.2, { c: 'violet', w: 2.6, d: 1.6, h: 0.6, fs: 10 }) },
       l: { a: L('door', 'A', { flow: 1 }), b: L('door', 'Bv', { flow: 1, c: 'violet' }) },
     },
     {
@@ -607,13 +607,13 @@ const l20 = {
       t: 'Load it all at once: too big', b: ['pandas reads every row into memory, with strings stored as Python objects. Peak memory can reach 5–10 GB for this file. The laptop starts swapping or the process is killed.'],
       n: 'Coral means over budget. The job may "work" on a small sample and fail on the real file.',
       warn: true,
-      s: { big: B('pandas\nfull load\n~6 GB', 5.0, 0, { c: 'coral', w: 2.6, d: 2.2, h: 2.4, fs: 10 }) },
+      s: { big: B('pandas\nfull load\n~6 GB', 5.0, 0, { c: 'coral', w: 2.6, d: 2.2, h: 2.4, fs: 10 }), ram: { t: '' }, over: T('over the 4 GB budget', 5.0, 2.4, { z: 0, fs: 12, b: 1, c: 'coral' }) },
       l: { a: L('file', 'big', { c: 'coral', flow: 1 }) },
     },
     {
       t: 'Stream it in chunks', b: ['Read 1 million rows at a time, aggregate each chunk (for example, GMV by category), keep only the small running totals, and discard the chunk.', 'Memory stays flat no matter how big the file grows.'],
       n: 'Chunking works whenever the answer can be built from partial results: sums, counts, min and max.',
-      s: { big: null, ...row('ch', ['1M', '1M', '1M', '…'], { x: 2.2, y: 0.6, dx: 0, dy: 1.1, c: 'blue', w: 0.9, d: 0.8, fs: 10 }), acc: B('running\ntotals', 5.0, 0, { c: 'green', w: 1.4, d: 1.2, h: 0.6, fs: 10 }) },
+      s: { big: null, ram: { t: 'RAM budget 4 GB' }, over: null, ...row('ch', ['1M', '1M', '1M', '…'], { x: 2.2, y: 0.6, dx: 0, dy: 1.1, c: 'blue', w: 0.9, d: 0.8, fs: 10 }), acc: B('running\ntotals', 5.0, 0, { c: 'green', w: 1.4, d: 1.2, h: 0.6, fs: 10 }) },
       l: { a: L('file', 'ch0', { c: 'blue', na: 1 }), b: L('ch1', 'acc', { c: 'green', flow: 1 }) },
     },
     {

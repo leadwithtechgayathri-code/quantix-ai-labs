@@ -43,6 +43,28 @@ function lines(t, x, y, fs, cls, extra = '') {
     .join('')}</text>`;
 }
 
+// Width of a polygon along the horizontal line y (0 when the line misses it).
+function spanAt(poly, y) {
+  const xs = [];
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [x1, y1] = poly[j], [x2, y2] = poly[i];
+    if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) xs.push(x1 + ((y - y1) * (x2 - x1)) / (y2 - y1));
+  }
+  return xs.length >= 2 ? Math.max(...xs) - Math.min(...xs) : 0;
+}
+
+// Font size that keeps a label inside the shape's top face (monospace: ~0.6 em per character).
+function fitFace(t, face, cy, fs0, min = 8.5) {
+  const parts = String(t).split('\n'), n = Math.max(...parts.map((p) => p.length));
+  let fs = fs0;
+  for (; fs > min; fs -= 0.5) {
+    const half = (parts.length * fs * 1.15) / 2;
+    const avail = Math.min(spanAt(face, cy - half), spanAt(face, cy + half), spanAt(face, cy));
+    if (n * fs * 0.62 + 8 <= avail) break;
+  }
+  return Math.max(fs, min);
+}
+
 function topFace(o, z1) {
   const hw = o.w / 2, hd = o.d / 2;
   return [proj(o.x - hw, o.y - hd, z1), proj(o.x + hw, o.y - hd, z1), proj(o.x + hw, o.y + hd, z1), proj(o.x - hw, o.y + hd, z1)];
@@ -120,19 +142,24 @@ function drawBox(o, id) {
   const t = topFace(o, z1);
   const r = [proj(o.x + hw, o.y - hd, z1), proj(o.x + hw, o.y + hd, z1), proj(o.x + hw, o.y + hd, z0), proj(o.x + hw, o.y - hd, z0)];
   const l = [proj(o.x - hw, o.y + hd, z1), proj(o.x + hw, o.y + hd, z1), proj(o.x + hw, o.y + hd, z0), proj(o.x - hw, o.y + hd, z0)];
-  let s = `<g class="obj c-${o.c}${o.hl ? ' is-hl' : ''}${o.pick ? ' pickable' : ''}" opacity="${o.o.toFixed(3)}"${o.pick ? ` data-pick="${esc(id)}"` : ''}>`;
+  let s = `<g class="obj c-${o.c}${o.hl ? ' is-hl' : ''}${o.pick ? ' pickable' : ''}" data-id="${esc(id)}" opacity="${o.o.toFixed(3)}"${o.pick ? ` data-pick="${esc(id)}"` : ''}>`;
   s += `<polygon class="fl" points="${pts(l)}"/><polygon class="fr" points="${pts(r)}"/><polygon class="ft" points="${pts(t)}"/>`;
   s += `<polyline class="edge" points="${pts([t[3], t[0], t[1]])}"/>`;
   s += deco(o, z0, z1);
   if (o.hl) s += `<polygon class="hl" points="${pts(t)}"/>`;
   if (o.t !== undefined && o.t !== '') {
     const [cx, cy] = proj(o.x, o.y, z1);
-    const fs = o.fs || Math.min(15, 8.5 + 3.6 * Math.min(o.w, o.d));
-    const tl = lines(o.t, cx, cy + fs * 0.35, fs, 'lbl');
-    if (o.top) SUBS.push(`<g class="c-${o.c}" opacity="${o.o.toFixed(3)}">${tl}</g>`); else s += tl;
+    let txt = String(o.t), fs = fitFace(txt, t, cy, 12);
+    if (fs < 10.5 && !txt.includes('\n') && txt.includes(' ')) {   // too long for one line: try two
+      const mid = txt.length / 2, cut = [...txt].reduce((best, ch, i) => (ch === ' ' && txt[i - 1] !== '·' && txt[i + 1] !== '·' && Math.abs(i - mid) < Math.abs(best - mid) ? i : best), -1);
+      const two = txt.includes(' · ') ? txt.replace(' · ', '\n') : cut > 0 ? txt.slice(0, cut) + '\n' + txt.slice(cut + 1) : txt, fs2 = fitFace(two, t, cy, 12);
+      if (fs2 > fs) { txt = two; fs = fs2; }
+    }
+    const tl = lines(txt, cx, cy + fs * 0.35, fs, 'lbl', fs < 12 ? `style="font-size:${f(fs)}px"` : '');
+    if (o.top) SUBS.push(`<g class="c-${o.c}" data-of="${esc(id)}" opacity="${o.o.toFixed(3)}">${tl}</g>`); else s += tl;
   }
   if (o.sub) {
-    const [sx, sy] = proj(o.x + hw * 0.3, o.y + hd + 0.5, z0);
+    const [sx, sy] = o.subSide === 'x' ? proj(o.x + hw + 0.45, o.y, z0) : proj(o.x + hw * 0.3, o.y + hd + 0.5, z0);
     SUBS.push(`<g opacity="${o.o.toFixed(3)}">${lines(o.sub, sx, sy + 6, 10.5, 'sub')}</g>`);
   }
   return s + '</g>';
@@ -282,7 +309,7 @@ function drawText(o) {
   if (o.o <= 0.01 || !o.t) return '';
   const [x, y] = proj(o.x, o.y, o.z);
   const fs = o.fs || 13;
-  const cls = `tx tc-${o.c}${o.b ? ' b' : ''}`;
+  const cls = `tx tc-${o.c}${o.b ? ' b' : ''}${o.on ? ' on' : ''}`;   // on: placed on a surface on purpose (a sign, a floor label)
   return `<g opacity="${o.o.toFixed(3)}">${lines(o.t, x, y, fs, cls, `text-anchor="${o.a || 'middle'}"`)}</g>`;
 }
 

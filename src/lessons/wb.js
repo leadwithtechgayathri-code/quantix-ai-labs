@@ -19,7 +19,7 @@ const w06 = {
       t: 'Dict and set comprehensions', b: ['<code>{p["sku"]: p["price"] for p in products}</code> builds a lookup table; <code>{o["city"] for o in orders}</code> collects unique cities.'],
       n: 'Keep comprehensions short; if it needs two conditions and a nested loop, write a loop.',
       clear: true,
-      s: { d: Tl('{ "SAR-1": 1299, "KUR-7": 650 }', 0, 0, { top: 1, c: 'green', w: 4.6, d: 1.1, fs: 10.5 }), st: Tl('{ "Chennai", "Madurai" }', 0, 2.8, { top: 1, c: 'green', w: 3.6, d: 1.1, fs: 10.5 }) },
+      s: { d: Tl('{ "SAR-1": 1299,\n"KUR-7": 650 }', 0, 0, { top: 1, c: 'green', w: 3.4, d: 1.8, fs: 10.5 }), st: Tl('{ "Chennai",\n"Madurai" }', 0, 2.8, { top: 1, c: 'green', w: 3.0, d: 1.8, fs: 10.5 }) },
     },
     {
       t: 'Generators make values on demand', b: ['Swap the brackets for parentheses: <code>(p * 2 for p in prices)</code>. Nothing is computed until someone asks for the next value.', '<code>sum(o["total"] for o in orders)</code> adds a million orders without building a million-item list.'],
@@ -156,7 +156,7 @@ const w07 = {
     {
       t: 'Open, use, close: with', b: ['<code>with open(path) as f:</code> opens the file and closes it automatically, even if an error happens inside.', '<code>pathlib.Path</code> builds paths that work on Windows, Mac and Linux.'],
       n: 'Always pass encoding="utf-8" for text: rupee signs and Tamil names need it.',
-      s: { f: Cy('orders.csv', 0, 0, { c: 'blue', r: 0.7, h: 1.0, fs: 10 }), w: B('with open(…)', 3.4, 0, { c: 'teal', w: 2.0, d: 1.2, h: 0.6, fs: 10 }), c: Tl('closed automatically', 7.0, 0, { top: 1, c: 'green', w: 2.8, d: 1.0, fs: 10 }) },
+      s: { f: Cy('orders.csv', 0, 0, { c: 'blue', r: 0.7, h: 1.0, fs: 10 }), w: B('with open(…)', 3.4, 0, { c: 'teal', w: 2.0, d: 1.2, h: 0.6, fs: 10 }), c: Tl('closed\nautomatically', 7.0, 0, { top: 1, c: 'green', w: 2.6, d: 1.5, fs: 10 }) },
       l: { a: L('f', 'w', { flow: 1 }), b: L('w', 'c', { c: 'green', flow: 1 }) },
     },
     {
@@ -169,7 +169,7 @@ const w07 = {
     {
       t: 'Catch what you expect', b: ['<code>try: total = int(row["total"]) except ValueError: quarantine(row)</code>. Good rows continue; the bad one is set aside with a reason.', 'Catch the specific error you expect. A bare <code>except:</code> also hides real bugs.'],
       n: 'Handle the errors you understand; let unexpected ones fail loudly.',
-      s: { r0: { c: 'green' }, r1: { c: 'green' }, r3: { c: 'green' }, x: null, q: Tl('quarantine: O3', 5.2, 2.8, { top: 1, c: 'coral', w: 2.6, d: 1.0, fs: 10 }) },
+      s: { r0: { c: 'green' }, r1: { c: 'green' }, r3: { c: 'green' }, x: null, q: Tl('quarantine\nO3', 5.2, 2.8, { top: 1, c: 'coral', w: 2.4, d: 1.4, fs: 10 }) },
       l: { a: L('r2', 'q', { c: 'coral', flow: 1 }) },
     },
     {
@@ -481,7 +481,7 @@ const w09 = {
       n: 'Two projects needing pandas 1.5 and pandas 2.2 cannot share one global install.',
       warn: true,
       clear: true,
-      s: { g: Cy('global Python', 3.0, 0, { c: 'coral', r: 0.9, h: 1.0, fs: 10 }), a: Tl('project A\nneeds pandas 1.5', 0, 3.0, { top: 1, c: 'blue', w: 2.6, d: 1.2, fs: 10 }), b: Tl('project B\nneeds pandas 2.2', 6.0, 3.0, { top: 1, c: 'blue', w: 2.6, d: 1.2, fs: 10 }) },
+      s: { g: Cy('global Python', 3.0, 0, { c: 'coral', r: 0.9, h: 1.0, fs: 10 }), a: Tl('project A\nneeds\npandas 1.5', 0, 3.0, { top: 1, c: 'blue', w: 2.6, d: 1.9, fs: 10 }), b: Tl('project B\nneeds\npandas 2.2', 6.0, 3.0, { top: 1, c: 'blue', w: 2.6, d: 1.9, fs: 10 }) },
       l: { x: L('a', 'g', { c: 'coral', dash: 1 }), y: L('b', 'g', { c: 'coral', dash: 1 }) },
     },
     {
@@ -493,7 +493,7 @@ const w09 = {
     {
       t: 'Pin versions to reproduce', b: ['<code>requirements.txt</code> or <code>pyproject.toml</code> lists dependencies; a lock file pins exact versions. A teammate, CI or the server installs exactly the same set.', 'This is the start of reproducibility, which Phase 6 builds on.'],
       n: '"Works on my machine" usually means unpinned versions.',
-      s: { lk: Tl('pandas==2.2.3\nscikit-learn==1.9.1', 3.0, 5.6, { top: 1, c: 'amber', w: 3.4, d: 1.2, fs: 10 }) },
+      s: { lk: Tl('pandas==2.2.3\nscikit-learn\n==1.9.1', 3.0, 5.8, { top: 1, c: 'amber', w: 3.0, d: 1.9, fs: 10 }) },
     },
   ],
   math: {
@@ -607,21 +607,21 @@ const w10 = {
     {
       t: 'Hints say what you expect', b: ['<code>def apply_discount(price: int, pct: int) -> int:</code>. Python does not enforce hints at run time, but editors and type checkers (mypy, pyright) read them and flag mistakes before you run anything.'],
       n: 'Hints are documentation that tools can check.',
-      s: { f: B('apply_discount(…) -> int', 2.6, 0, { c: 'blue', w: 3.4, d: 1.3, h: 0.6, fs: 10 }), tc: Tl('type checker', 2.6, 2.6, { top: 1, c: 'amber', w: 2.2, d: 1.0, fs: 10.5 }) },
+      s: { f: B('apply_discount(…)\n-> int', 2.6, 0, { c: 'blue', w: 3.0, d: 1.8, h: 0.6, fs: 10 }), tc: Tl('type checker', 2.6, 2.6, { top: 1, c: 'amber', w: 2.2, d: 1.0, fs: 10.5 }) },
       l: { a: L('f', 'tc', { c: 'amber', flow: 1 }) },
     },
     {
       t: 'Catch the bug before it runs', b: ['<code>apply_discount("1299", 10)</code> passes a string. The type checker reports: argument "price" expects int, got str. Without hints, this surfaces as a crash or a wrong number later.', 'Useful forms: <code>list[int]</code>, <code>dict[str, int]</code>, <code>str | None</code>.'],
       n: 'Cheap to add, saves hours of debugging.',
       warn: true,
-      s: { bad: Tl('apply_discount("1299", 10)', 0.4, 5.4, { top: 1, c: 'coral', w: 4.2, d: 1.0, fs: 10 }), msg: T('error: expected int, got str', 0.4, 7.0, { z: 0.2, fs: 12, b: 1, c: 'coral' }) },
+      s: { bad: Tl('apply_discount(\n"1299", 10)', 0.4, 5.4, { top: 1, c: 'coral', w: 3.4, d: 1.6, fs: 10 }), msg: T('error: expected int, got str', 0.4, 7.6, { z: 0.2, fs: 12, b: 1, c: 'coral' }) },
       l: { b: L('bad', 'tc', { c: 'coral', dash: 1 }) },
     },
     {
       t: 'A test is code that checks code', b: ['<code>def test_ten_percent(): assert apply_discount(1000, 10) == 900</code>. Run all tests with one command; each passes or fails with the values that differed.', 'Test the edge cases too: 0%, 100%, odd prices that need rounding.'],
       n: 'A test turns "I think it works" into "it works for these cases".',
       clear: true,
-      s: { ...row('t', ['10% → 900', '0% → same', '999 at 15% → 849', '100% → 0'], { x: 0, y: 0, dx: 0, dy: 2.0, c: 'green', w: 3.0, d: 1.0, top: 1, fs: 10 }), r: T('4 passed', 5.2, 3.0, { z: 0.2, fs: 13, b: 1, c: 'green' }) },
+      s: { ...row('t', ['10% → 900', '0% → same', '999 at 15%\n→ 849', '100% → 0'], { x: 0, y: 0, dx: 0, dy: 2.0, c: 'green', w: 3.0, d: 1.4, top: 1, fs: 10 }), r: T('4 passed', 5.2, 3.0, { z: 0.2, fs: 13, b: 1, c: 'green' }) },
     },
     {
       t: 'Write the test first', b: ['For a rule like "free delivery at ₹999 or more", write the test before the code: <code>assert fee(999) == 0</code> and <code>assert fee(998) == 49</code>. Then write the code until both pass.', 'The test settles the ambiguous edge (exactly ₹999) in writing.'],

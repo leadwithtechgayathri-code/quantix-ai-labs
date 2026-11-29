@@ -193,18 +193,18 @@ const l7 = {
     {
       t: 'A date stored as text is not a date', b: ['The order log has <code>"2026-10-31 23:30"</code> as a string. You cannot subtract strings, group them by week, or compare them reliably.', '<code>pd.to_datetime</code> turns them into real datetime values.'],
       n: 'Text dates sort alphabetically, which is often wrong ("9/11" after "10/11").',
-      s: { txt: Tl('"2026-10-31 23:30"', 0, 0, { c: 'coral', w: 2.6, d: 0.9, fs: 10 }), dt: Tl('datetime 2026-10-31 23:30', 3.6, 0, { c: 'blue', w: 2.9, d: 0.9, fs: 9.5 }) },
+      s: { txt: Tl('"2026-10-31\n23:30"', 0, 0, { c: 'coral', w: 2.8, d: 1.8, fs: 10 }), dt: Tl('datetime\n2026-10-31\n23:30', 5.0, 0, { c: 'blue', w: 2.8, d: 2.2, fs: 9.5 }) },
       l: { p: L('txt', 'dt', { t: 'to_datetime', flow: 1 }) },
     },
     {
       t: 'Store time in UTC', b: ['Servers, cloud logs and payment systems usually record time in UTC, the world reference time. One clock for everything avoids confusion.', 'This order was placed at 23:30 UTC on 31 October.'],
       n: 'Rule of thumb: store UTC, convert only when you display or report.',
-      s: { txt: null, dt: null, uL: S(3, 0, 7, 0.9, { c: 'blue', h: 0.12 }), uT: T('UTC', -1.2, 0, { fs: 13, b: 1, c: 'blue' }), uD1: T('31 Oct', 0.8, -0.9, { fs: 11, c: 'muted' }), uD2: T('1 Nov', 5.4, -0.9, { fs: 11, c: 'muted' }), uMid: B('', 3.8, 0, { c: 'slate', w: 0.08, d: 1.2, h: 0.5, noshadow: 1 }), ord: O(3.3, 0, { z: 0.15, r: 0.26, c: 'blue', sub: '23:30 UTC' }) },
+      s: { txt: null, dt: null, uL: S(3, 0, 7, 0.9, { c: 'blue', h: 0.12 }), uT: T('UTC', -1.2, 0, { fs: 13, b: 1, c: 'blue' }), uD1: T('31 Oct', 0.8, -0.9, { fs: 11, c: 'muted' }), uD2: T('1 Nov', 5.4, -0.9, { fs: 11, c: 'muted' }), uMid: B('', 3.8, 0, { c: 'slate', w: 0.08, d: 1.2, h: 0.5, noshadow: 1 }), ord: O(3.3, 0, { z: 0.15, r: 0.26, c: 'blue' }), ordT: T('23:30 UTC', 3.6, -1.0, { fs: 11, b: 1, c: 'blue' }) },
     },
     {
       t: 'Convert to IST for Indian reports', b: ['India Standard Time is UTC + 5 hours 30 minutes. 23:30 UTC on 31 October is <b>05:00 IST on 1 November</b>.', 'Same moment, different calendar day.'],
       n: 'The order crosses midnight. Which day it belongs to depends on the time zone.',
-      s: { iL: S(3, 3.8, 7, 0.9, { c: 'amber', h: 0.12 }), iT: T('IST', -1.2, 3.8, { fs: 13, b: 1, c: 'amber' }), iMid: B('', 1.6, 3.8, { c: 'slate', w: 0.08, d: 1.2, h: 0.5, noshadow: 1 }), iD1: T('31 Oct', 0.2, 2.9, { fs: 11, c: 'muted' }), iD2: T('1 Nov', 4.6, 2.9, { fs: 11, c: 'muted' }), ordI: O(2.6, 3.8, { z: 0.15, r: 0.26, c: 'amber', sub: '05:00 IST', hl: 1 }) },
+      s: { iL: S(3, 3.8, 7, 0.9, { c: 'amber', h: 0.12 }), iT: T('IST', -1.2, 3.8, { fs: 13, b: 1, c: 'amber' }), iMid: B('', 1.6, 3.8, { c: 'slate', w: 0.08, d: 1.2, h: 0.5, noshadow: 1 }), iD1: T('31 Oct', 0.2, 2.9, { fs: 11, c: 'muted' }), iD2: T('1 Nov', 4.6, 2.9, { fs: 11, c: 'muted' }), ordI: O(2.6, 3.8, { z: 0.15, r: 0.26, c: 'amber', hl: 1 }), ordIT: T('05:00 IST', 2.6, 5.2, { fs: 11, b: 1, c: 'amber' }) },
       l: { c: L('ord', 'ordI', { c: 'amber', t: '+5:30' }) },
     },
     {
@@ -218,7 +218,7 @@ const l7 = {
       t: 'Fix the other types too', b: ['Dates are one type problem. Also check numbers stored as text ("₹1,299"), IDs that lost leading zeros (PIN code "641001" is fine, but "0412" becomes 412), and repeated text such as city names, which can use the memory-saving <code>category</code> type.'],
       n: 'Set types once, at load time, and test them.',
       clear: true,
-      s: { ...row('a', ['"₹1,299"', '"0412"', '"Chennai"'], { x: 0, y: 0, dx: 0, dy: 1.3, c: 'coral', w: 1.9, d: 0.9, fs: 10 }), ...row('b', ['1299 · int', '"0412" · str', 'Chennai · category'], { x: 3.8, y: 0, dx: 0, dy: 1.3, c: 'green', w: 2.6, d: 0.9, fs: 9.5 }) },
+      s: { ...row('a', ['"₹1,299"', '"0412"', '"Chennai"'], { x: 0, y: 0, dx: 0, dy: 1.7, c: 'coral', w: 2.0, d: 1.3, fs: 10 }), ...row('b', ['1299\nint', '"0412"\nstr', 'Chennai\ncategory'], { x: 4.2, y: 0, dx: 0, dy: 1.7, c: 'green', w: 2.6, d: 1.4, fs: 9.5 }) },
       l: { x0: L('a0', 'b0', { c: 'muted' }), x1: L('a1', 'b1', { c: 'muted' }), x2: L('a2', 'b2', { c: 'muted' }) },
     },
   ],
@@ -349,12 +349,12 @@ const l8 = {
     {
       t: 'Most orders cluster together', b: ['Six saree orders between ₹799 and ₹2,499. They sit close together on the value line.'],
       n: 'Position along the floor shows the order value.',
-      s: { line: S(4.2, 0, 10, 0.5, { c: 'slate', h: 0.06 }), ...Object.fromEntries(VALS.map((v, i) => ['v' + i, O(vx(v), 0, { z: 0.06, r: 0.22, c: 'blue', sub: i % 2 ? '' : '₹' + v.toLocaleString('en-IN') })])) },
+      s: { line: S(4.2, 0, 10, 0.5, { c: 'slate', h: 0.06 }), ...Object.fromEntries(VALS.map((v, i) => ['v' + i, O(vx(v), 0, { z: 0.06, r: 0.22, c: 'blue' })])), ...Object.fromEntries(VALS.filter((v, i) => i % 2 === 0).map((v, i) => ['vl' + i, T('₹' + v.toLocaleString('en-IN'), vx(v), 1.2, { fs: 11, c: 'muted' })])) },
     },
     {
       t: 'Then a ₹2,40,000 order arrives', b: ['A business bought 200 sarees for staff uniforms. Is it an error, fraud, or a genuine bulk order?', 'One value like this pulls the mean from ₹1,499 to about ₹35,571, while the median stays ₹1,499.'],
       n: 'Outliers wreck averages. The median barely moves.',
-      s: { big: O(9.4, 0, { z: 0.06, r: 0.3, c: 'coral', hl: 1, sub: '₹2,40,000' }), gap: T('…far away', 8.0, -0.9, { fs: 11, c: 'muted' }) },
+      s: { big: O(9.4, 0, { z: 0.06, r: 0.3, c: 'coral', hl: 1 }), bigL: T('₹2,40,000', 9.4, 1.3, { fs: 11, b: 1, c: 'coral' }), gap: T('…far away', 8.0, -0.9, { fs: 11, c: 'muted' }) },
     },
     {
       t: 'The IQR rule draws a fence', b: ['Find Q1 and Q3, the 25th and 75th percentiles. The gap between them is the IQR. Values beyond Q3 + 1.5 × IQR (or below Q1 − 1.5 × IQR) are flagged.', 'For these seven orders the upper fence is ₹3,774. The bulk order is far beyond it.'],
@@ -364,13 +364,13 @@ const l8 = {
     {
       t: 'Flag first, decide with the business', b: ['Do not delete an outlier just because a rule flagged it. Here, bulk orders are real but behave differently, so ShopSense reports them as a separate B2B segment.', 'Delete only values that are impossible, such as a negative price.'],
       n: 'Outlier means "look at this", not "remove this".',
-      s: { big: { c: 'violet', hl: 0, sub: 'B2B segment' } },
+      s: { big: { c: 'violet', hl: 0 }, bigL: { t: 'B2B segment', c: 'violet' } },
     },
     {
       t: 'Validation stops impossible rows at the door', b: ['Validation rules check every incoming row: amount must be positive, quantity a whole number of at least 1, city from the known list.', 'Rows that fail go to a quarantine table with the reason, and someone is alerted.'],
       n: 'Validate on load, so bad data never reaches a report or a model.',
       clear: true,
-      s: mg(row('in', ['₹1,299 · qty 1', '₹-50 · qty 1', '₹799 · qty 0', '₹2,499 · qty 2'], { x: 0, y: 0, dx: 0, dy: 1.3, c: 'blue', w: 2.2, d: 0.9, fs: 9 }), { gate: B('rules', 4.6, 1.95, { c: 'teal', w: 1.1, d: 4.4, h: 1.0, fs: 11 }), ok: Tl('2 passed', 8.0, 0.8, { c: 'green', w: 1.9, d: 0.9, fs: 10 }), bad: Tl('2 quarantined', 8.0, 3.2, { c: 'coral', w: 2.2, d: 0.9, fs: 9.5 }), in1: { c: 'coral' }, in2: { c: 'coral' } }),
+      s: mg(row('in', ['₹1,299 · qty 1', '₹-50 · qty 1', '₹799 · qty 0', '₹2,499 · qty 2'], { x: 0, y: 0, dx: 0, dy: 1.5, c: 'blue', w: 2.4, d: 1.3, fs: 9 }), { gate: B('rules', 4.6, 2.25, { c: 'teal', w: 1.1, d: 5.4, h: 1.0, fs: 11 }), ok: Tl('2 passed', 8.0, 0.8, { c: 'green', w: 2.2, d: 1.3, fs: 10 }), bad: Tl('2 quarantined', 8.4, 3.6, { c: 'coral', w: 3.2, d: 1.4, fs: 9.5 }), in1: { c: 'coral' }, in2: { c: 'coral' } }),
       l: { a: L('gate', 'ok', { c: 'green' }), b: L('gate', 'bad', { c: 'coral' }) },
     },
   ],

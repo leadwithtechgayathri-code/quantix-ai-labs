@@ -151,7 +151,7 @@ const w02 = {
       t: 'Tuples and sets', b: ['A <b>tuple</b> <code>(13.0827, 80.2707)</code> is a fixed record: it cannot change, so it is safe to share and can be a dictionary key.', 'A <b>set</b> keeps each item once and answers "is it in?" instantly: <code>{"Chennai", "Coimbatore", "Chennai"}</code> has two items.'],
       n: 'List: ordered and changeable. Tuple: ordered and fixed. Set: unique, unordered, fast membership.',
       clear: true,
-      s: { tp: Tl('tuple\n(13.08, 80.27)', 0, 0, { top: 1, c: 'amber', w: 2.6, d: 1.3, fs: 10.5 }), st: Tl('set\n{Chennai, Coimbatore}', 3.6, 0, { top: 1, c: 'green', w: 3.2, d: 1.3, fs: 10.5 }) },
+      s: { tp: Tl('tuple\n(13.08, 80.27)', 0, 0, { top: 1, c: 'amber', w: 2.6, d: 1.3, fs: 10.5 }), st: Tl('set\n{Chennai,\nCoimbatore}', 3.8, 0, { top: 1, c: 'green', w: 2.8, d: 1.9, fs: 10.5 }) },
     },
   ],
   math: {
@@ -517,7 +517,7 @@ const w05 = {
     {
       t: 'Defaults and keywords', b: ['<code>def fee(total, free_above=999, charge=49)</code>. Callers can rely on defaults or name what they change: <code>fee(500, charge=29)</code>.'],
       n: 'Keyword arguments make calls readable.',
-      s: { c2: Tl('free_above=999', -0.6, 3.8, { top: 1, c: 'amber', w: 2.4, d: 0.9, fs: 10 }) },
+      s: { c2: Tl('free_above\n=999', -0.6, 3.8, { top: 1, c: 'amber', w: 2.4, d: 1.3, fs: 10 }) },
     },
     {
       t: 'Local scope', b: ['Names created inside a function exist only there. A function that quietly edits a global list makes bugs that depend on call order.', 'Pass data in and return results out instead.'],

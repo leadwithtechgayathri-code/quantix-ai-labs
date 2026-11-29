@@ -70,6 +70,9 @@ code { font-size: .88em; background: var(--field); padding: .08em .35em; border-
 .stage svg { position: absolute; inset: 3%; width: 94%; height: 94% }
 .badge { position: absolute; left: 12px; top: 12px; z-index: 2; font-size: 12.5px; font-weight: 650; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted) }
 .legend { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: flex-end; max-width: 70%; font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 5px 9px }
+/* keep the diagram clear of the step badge and the legend */
+.stage:has(> .badge) svg { top: 46px; height: calc(94% - 46px) }
+.stage:has(> .badge):has(> .legend) svg { top: 46px; height: calc(100% - 46px - 48px) }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px 20px; position: sticky; top: 80px }
 .dots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
@@ -110,6 +113,8 @@ code { font-size: .88em; background: var(--field); padding: .08em .35em; border-
 /* story stage: world, phone close-up, split screen */
 .story-stage svg { transition: left .6s ease, width .6s ease, opacity .5s ease; left: 3%; inset: 3% auto auto 3%; height: 82% }
 .story-stage.mode-phone svg { opacity: .12 }
+/* story scenes stay clear of the beat badge (top) and the caption bar (bottom) */
+.stage.story-stage:has(> .badge) svg { top: 44px; height: calc(100% - 44px - 76px) }
 .story-stage.mode-split svg { left: 40%; width: 58% }
 .phone { position: absolute; top: 5%; height: 78%; aspect-ratio: 9 / 18.5; left: 50%; transform: translateX(-50%) translateY(14%) scale(.9); opacity: 0; pointer-events: none; transition: all .6s cubic-bezier(.2,.8,.2,1); background: #11131f; border-radius: 26px; padding: 9px; box-shadow: 0 18px 40px rgb(10 12 40 / .35) }
 .mode-phone .phone { opacity: 1; transform: translateX(-50%) }
@@ -142,7 +147,7 @@ code { font-size: .88em; background: var(--field); padding: .08em .35em; border-
 .sctl .btn[aria-pressed=true] { border-color: var(--brand); color: var(--brand); background: var(--field) }
 .sctl .btn:disabled { opacity: .4 }
 @media (prefers-reduced-motion: reduce) { .phone, .story-stage svg, .ph-card, .caret, .ph-load { transition: none; animation: none } }
-@media (max-width: 600px) { .story-stage { aspect-ratio: 4 / 4.6 } .mode-split .phone { left: 24% } .story-stage.mode-split svg { left: 46%; width: 52% } }
+@media (max-width: 600px) { .stage.story-stage:has(> .badge) svg { top: 40px; height: calc(100% - 40px - 92px) } .story-stage { aspect-ratio: 4 / 4.6 } .mode-split .phone { left: 24% } .story-stage.mode-split svg { left: 46%; width: 52% } }
 
 /* object library */
 .famh { font-size: 15px; font-weight: 700; margin: 22px 0 10px; display: flex; align-items: center; gap: 10px }
@@ -260,6 +265,8 @@ footer { padding: 26px max(4vw, 16px) 40px; color: var(--muted); font-size: 13.5
   .brand small { display: none }
   .stage { aspect-ratio: 4 / 3.4 }
   .legend { max-width: 92%; font-size: 11px }
+  .stage:has(> .legend) { aspect-ratio: 4 / 4 }
+  .stage:has(> .badge):has(> .legend) svg { top: 42px; height: calc(100% - 42px - 58px) }
 }
 [hidden] { display: none !important }
 

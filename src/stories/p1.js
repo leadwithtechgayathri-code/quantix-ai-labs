@@ -30,7 +30,7 @@ const hub = (o = {}) => {
   const s = {
     floor: S(3.6, 1.9, 8.4, 4.2, { c: 'slate' }),
     wall: { k: 'slab', x: 3.6, y: -0.25, w: 8.4, d: 0.16, h: 1.8, c: 'amber' },
-    sign: T('Delivery hub · Peelamedu', 3.6, -0.25, { z: 2.25, fs: 12.5, b: 1, c: 'amber' }),
+    sign: T('Delivery hub · Peelamedu', 3.6, -0.25, { z: 2.25, fs: 12.5, b: 1, c: 'amber', on: 1 }),
     belt: B('', 3.0, 1.0, { c: 'slate', w: 5.4, d: 0.7, h: 0.4 }),
     van: B('ShopSense', 6.8, 2.9, { c: 'teal', w: 1.8, d: 1.1, h: 1.0, fs: 9.5 }),
     hendry: P(4.9, 2.9, { ...HENDRY, mood: o.hendry || 'neutral', hold: 'parcel' }),
@@ -45,9 +45,9 @@ const office = (o = {}) => ({
   floor: S(3.8, 1.9, 8.8, 4.0, { c: 'slate' }),
   wall: { k: 'slab', x: 3.8, y: -0.25, w: 8.8, d: 0.16, h: 2.0, c: 'teal' },
   scr: B('', 2.2, -0.12, { z: 0.6, c: 'ink', w: 2.6, d: 0.08, h: 1.15, deco: 'dash', trend: o.trend || 'down', noshadow: 1 }),
-  scl: T(o.scl || 'Retention list · 5,000 calls', 2.2, 0.15, { z: 2.6, fs: 12, b: 1, c: o.sclC || 'teal' }),
+  scl: T(o.scl || 'Retention list · 5,000 calls', 2.2, 0.15, { z: 2.6, fs: 12, b: 1, c: o.sclC || 'teal', on: 1 }),
   fc: B('', 6.4, -0.12, { z: 0.6, c: 'ink', w: 2.0, d: 0.08, h: 1.15, deco: 'dash', trend: 'up', noshadow: 1 }),
-  fcl: T(o.fcl || 'Saree demand', 6.4, 0.15, { z: 2.6, fs: 12, b: 1, c: o.fclC || 'blue' }),
+  fcl: T(o.fcl || 'Saree demand', 6.4, 0.15, { z: 2.6, fs: 12, b: 1, c: o.fclC || 'blue', on: 1 }),
   desk: B('', 2.6, 2.3, { c: 'amber', w: 2.4, d: 1.0, h: 0.55 }),
   lap: B('', 2.6, 2.1, { z: 0.55, c: 'ink', w: 0.7, d: 0.06, h: 0.45, deco: 'screen', noshadow: 1 }),
   shon: P(2.6, 3.4, { ...SHON, mood: o.shon || 'neutral', hold: o.shonHold === undefined ? 'phone' : o.shonHold, pose: o.shonPose || '' }),
@@ -63,7 +63,7 @@ const trail = () => ({
   g1: Tl('Aug ✓', 2.4, -0.6, { top: 1, c: 'blue', w: 1.2, d: 0.9, fs: 10 }), g2: Tl('Sep ✓', 3.8, -0.6, { top: 1, c: 'blue', w: 1.2, d: 0.9, fs: 10 }),
   g3: Tl('Oct late', 5.2, -0.6, { top: 1, c: 'coral', w: 1.2, d: 0.9, fs: 10 }), g4: Tl('no order', 6.7, -0.6, { top: 1, c: 'slate', w: 1.4, d: 0.9, fs: 10 }),
   d1: Tl('2 days late', 3.4, 2.4, { top: 1, c: 'coral', w: 1.8, d: 0.9, fs: 10 }), d2: Tl('3 days late', 5.6, 2.4, { top: 1, c: 'coral', w: 1.8, d: 0.9, fs: 10 }),
-  t1: Tl('where is my parcel?', 4.2, 5.4, { top: 1, c: 'coral', w: 3.0, d: 0.9, fs: 10 }),
+  t1: Tl('where is my parcel?', 4.2, 5.4, { top: 1, c: 'coral', w: 3.0, d: 1.3, fs: 10 }),
   old: Tl('old list:\ntop spenders', 12.2, 1.2, { top: 1, c: 'slate', w: 2.2, d: 1.3, fs: 10 }),
   shon: P(12.2, 5.0, { ...SHON, s: 1.3, mood: 'frustrated', hold: 'phone' }),
 });
@@ -186,7 +186,7 @@ export default {
       frames: [
         { at: 0, mode: 'world', cut: true, s: office({ shon: 'thinking', scl: '40% new · no history', sclC: 'coral', trend: 'down', fcl: 'Festival distortion', fclC: 'coral', jones: 'worried' }), cap: 'Next month: a flood of new customers with no history.' },
         { at: 2600, s: { sj: Bub('Festival-only shoppers look\nlike churners in November.', 6.6, 2.6, { z: 3.35, c: 'blue' }) }, cap: 'Jones points out that Diwali shoppers distort recent behaviour.' },
-        { at: 5400, s: { sj: null, ss: Bub('Only 5,000 calls. Who\ngoes first, and why?', 2.6, 3.4, { z: 3.45, c: 'teal' }) }, cap: 'Shon has a fixed budget: the threshold must fit 5,000 calls.' },
+        { at: 5400, s: { sj: null, scl: null, ss: Bub('Only 5,000 calls. Who\ngoes first, and why?', 2.6, 3.4, { z: 3.45, c: 'teal' }) }, cap: 'Shon has a fixed budget: the threshold must fit 5,000 calls.' },
       ],
     },
   ],

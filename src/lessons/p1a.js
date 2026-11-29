@@ -18,26 +18,26 @@ const l1 = {
     {
       t: 'Rules written by people', b: ['Traditional software follows rules a person wrote: "if a customer has not ordered for 60 days, mark them at risk".', 'Rules work when people know the pattern and it is simple.'],
       n: 'Inputs + rules → answers. The programmer supplies the rules.',
-      s: { inA: Tl('customer data', 0, 0, { c: 'blue', w: 1.8, d: 1.0, fs: 10 }), rules: B('rules\nwritten\nby people', 3.0, 0, { c: 'teal', w: 1.5, d: 1.3, h: 0.9, fs: 9.5 }), outA: Tl('at risk?', 6.0, 0, { c: 'green', w: 1.6, d: 1.0, fs: 10 }), cap1: T('traditional software', 3.0, -1.8, { z: 1.4, fs: 12.5, b: 1, c: 'muted' }) },
+      s: { inA: Tl('customer data', 0, 0, { c: 'blue', w: 2.2, d: 1.4, fs: 10 }), rules: B('rules\nwritten\nby people', 3.0, 0, { c: 'teal', w: 1.5, d: 1.3, h: 0.9, fs: 9.5 }), outA: Tl('at risk?', 6.0, 0, { c: 'green', w: 1.8, d: 1.2, fs: 10 }), cap1: T('traditional software', 3.0, -1.8, { z: 1.4, fs: 12.5, b: 1, c: 'muted' }) },
       l: { a: L('inA', 'rules', { flow: 1 }), b: L('rules', 'outA', { flow: 1, c: 'green' }) },
     },
     {
       t: 'Rules learned from examples', b: ['Machine learning flips it: give past customers together with what actually happened (churned or not), and an algorithm finds the rule itself.', 'The learned rule is called a model.'],
       n: 'Inputs + answers → rules. The data supplies the rules.',
-      s: { inB: Tl('past customers', 0, 3.4, { c: 'blue', w: 1.8, d: 1.0, fs: 10 }), ans: Tl('what happened', 0, 4.8, { c: 'amber', w: 1.8, d: 1.0, fs: 10 }), algo: B('learning\nalgorithm', 3.0, 4.1, { c: 'violet', w: 1.5, d: 1.3, h: 0.9, fs: 9.5 }), model: B('model', 6.0, 4.1, { c: 'brand', w: 1.3, d: 1.2, h: 1.0, fs: 12 }), cap2: T('machine learning', 3.0, 6.2, { z: 0.2, fs: 12.5, b: 1, c: 'violet' }) },
+      s: { inB: Tl('past customers', 0, 3.3, { c: 'blue', w: 2.2, d: 1.2, fs: 10 }), ans: Tl('what happened', 0, 4.9, { c: 'amber', w: 2.2, d: 1.2, fs: 10 }), algo: B('learning\nalgorithm', 3.0, 4.1, { c: 'violet', w: 1.5, d: 1.3, h: 0.9, fs: 9.5 }), model: B('model', 6.0, 4.1, { c: 'brand', w: 1.3, d: 1.2, h: 1.0, fs: 12 }), cap2: T('machine learning', 3.0, 6.2, { z: 0.2, fs: 12.5, b: 1, c: 'violet' }) },
       l: { c: L('inB', 'algo', { flow: 1 }), d: L('ans', 'algo', { flow: 1, c: 'amber' }), e: L('algo', 'model', { flow: 1, c: 'violet' }) },
     },
     {
       t: 'Then the model predicts', b: ['For a new customer, the model gives a prediction: for example, a 73% chance of churning in the next 60 days.', 'Training happens once (or on a schedule); prediction happens every time someone asks.'],
       n: 'Training is learning from the past. Prediction is applying it to someone new.',
-      s: { nw: Tl('new customer', 6.0, 6.6, { c: 'blue', w: 1.8, d: 1.0, fs: 10 }), pr: Tl('73% churn risk', 9.0, 4.1, { c: 'green', w: 2.0, d: 1.0, fs: 10 }) },
+      s: { nw: Tl('new customer', 6.0, 6.6, { c: 'blue', w: 2.2, d: 1.2, fs: 10 }), pr: Tl('73% churn risk', 9.2, 4.1, { c: 'green', w: 2.4, d: 1.4, fs: 10 }) },
       l: { f: L('nw', 'model', { c: 'blue' }), g: L('model', 'pr', { flow: 1, c: 'green' }) },
     },
     {
       t: 'Three kinds of learning', b: ['<b>Supervised</b>: examples come with answers (churned or not, units sold). <b>Unsupervised</b>: no answers; find structure such as customer segments. <b>Reinforcement</b>: learn by trying actions and receiving rewards, such as which offer to show.'],
       n: 'Phase 1 is mostly supervised learning, with clustering (unsupervised) near the end.',
       clear: true,
-      s: { k1: B('supervised\nlabels given', 0, 0, { c: 'blue', w: 1.9, d: 1.5, h: 0.8, fs: 9.5 }), k2: B('unsupervised\nfind groups', 3.2, 0, { c: 'teal', w: 1.9, d: 1.5, h: 0.8, fs: 9.5 }), k3: B('reinforcement\nlearn from rewards', 6.4, 0, { c: 'amber', w: 2.1, d: 1.5, h: 0.8, fs: 9 }), e1: T('churn, demand', 0, 1.5, { z: 0.3, fs: 11, c: 'muted' }), e2: T('customer segments', 3.2, 1.5, { z: 0.3, fs: 11, c: 'muted' }), e3: T('which offer to show', 6.4, 1.5, { z: 0.3, fs: 11, c: 'muted' }) },
+      s: { k1: B('supervised\nlabels given', 0, 0, { c: 'blue', w: 1.9, d: 1.5, h: 0.8, fs: 9.5 }), k2: B('unsupervised\nfind groups', 3.2, 0, { c: 'teal', w: 1.9, d: 1.5, h: 0.8, fs: 9.5 }), k3: B('reinforcement\nlearn from\nrewards', 6.4, 0, { c: 'amber', w: 2.1, d: 1.5, h: 0.8, fs: 9 }), e1: T('churn, demand', 0, 2.1, { z: 0, fs: 11, c: 'muted' }), e2: T('customer segments', 3.2, 2.1, { z: 0, fs: 11, c: 'muted' }), e3: T('which offer to show', 6.4, 2.1, { z: 0, fs: 11, c: 'muted' }) },
     },
     {
       t: 'The goal is generalisation', b: ['A model that only memorises past customers is useless. It must work on customers it has never seen. That is called generalisation.', 'So we always test on data the model did not train on (lesson P1.03).'],
@@ -174,19 +174,19 @@ const l2 = {
     {
       t: 'Define the label precisely', b: ['Churn label = 1 if the customer places <b>no order in the 60 days after the cutoff</b>, else 0. Only customers who ordered in the 180 days before the cutoff are included.', 'Now the question has one correct answer for every customer.'],
       n: 'Observation window (blue) gives features; outcome window (green) gives the label.',
-      s: { obs: S(3.0, 0, 6.0, 0.7, { c: 'blue', h: 0.1, z: 0.07 }), out: S(8.0, 0, 4.0, 0.7, { c: 'green', h: 0.1, z: 0.07 }), ol: T('180 days of history → features', 3.0, 1.2, { z: 0.2, fs: 11.5, b: 1, c: 'blue' }), gl: T('next 60 days → label', 8.0, 1.2, { z: 0.2, fs: 11.5, b: 1, c: 'green' }), past: null, fut: null },
+      s: { obs: S(3.0, 0, 6.0, 0.7, { c: 'blue', h: 0.1, z: 0.07 }), out: S(8.0, 0, 4.0, 0.7, { c: 'green', h: 0.1, z: 0.07 }), ol: T('180 days of history → features', 2.4, 1.7, { z: 0.2, fs: 11.5, b: 1, c: 'blue' }), gl: T('next 60 days → label', 8.0, 1.7, { z: 0.2, fs: 11.5, b: 1, c: 'green' }), past: null, fut: null },
     },
     {
       t: 'Features must exist at the cutoff', b: ['"Days since last order" and "orders in the last 90 days" are known on Monday: fine. "Opened the coupon email" happens after the cutoff: using it would leak the future into training.', 'Leakage makes a model look brilliant in testing and fail in production (lesson P1.16).'],
       n: 'Ask of every feature: would I know this on the morning of the prediction?',
       warn: true,
-      s: { f1: Tl('days since last order', 3.0, 3.1, { c: 'blue', w: 2.6, d: 0.9, fs: 9.5 }), f2: Tl('opened coupon email', 8.0, 3.1, { c: 'coral', w: 2.6, d: 0.9, fs: 9.5, hl: 1 }) },
+      s: { f1: Tl('days since\nlast order', 2.6, 4.2, { c: 'blue', w: 2.4, d: 1.5, fs: 9.5 }), f2: Tl('opened\ncoupon email', 7.8, 4.6, { c: 'coral', w: 2.4, d: 1.5, fs: 9.5, hl: 1 }) },
     },
     {
       t: 'Connect the metric to money', b: ['A coupon costs ₹100. If it saves a churner, ShopSense keeps about ₹1,500 of future margin, and it works for 1 in 5 churners.', 'So a coupon pays only when the model is right often enough: <b>precision of at least 33%</b> among the customers it targets.'],
       n: 'The business case sets the bar the model must clear, before any training.',
       clear: true,
-      s: { c1: Tl('coupon cost ₹100', 0, 0, { c: 'coral', w: 2.2, d: 1.0, fs: 10 }), c2: Tl('saved value 0.2 × ₹1,500 = ₹300', 3.6, 0, { c: 'green', w: 3.4, d: 1.0, fs: 9.5 }), c3: Tl('break-even precision\n100 / 300 = 33%', 7.8, 0, { c: 'amber', w: 2.8, d: 1.2, fs: 9.5 }) },
+      s: { c1: Tl('coupon cost\n₹100', 0, 0, { c: 'coral', w: 2.2, d: 1.6, fs: 10 }), c2: Tl('saved value\n0.2 × ₹1,500\n= ₹300', 0, 2.6, { c: 'green', w: 2.8, d: 2.0, fs: 9.5 }), c3: Tl('break-even\nprecision\n100 / 300 = 33%', 4.4, 1.3, { c: 'amber', w: 2.8, d: 2.0, fs: 9.5 }) },
       l: { a: L('c1', 'c3', { c: 'muted', na: 1 }), b: L('c2', 'c3', { c: 'muted', na: 1 }) },
     },
   ],

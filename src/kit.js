@@ -22,7 +22,7 @@ export function bars(p, values, o = {}) {
   const r = {};
   values.forEach((v, i) => {
     r[p + i] = { k: 'box', x: x + i * dx, y: y + i * dy, w, d, h: Math.max(0.05, v * scale), ...rest };
-    if (labels) r[p + i].sub = labels[i];
+    if (labels) { r[p + i].sub = labels[i]; if (dy && !dx) r[p + i].subSide = 'x'; }   // keep labels off the neighbouring bar
   });
   return r;
 }

@@ -1,3 +1,4 @@
+import { COLAB } from './release.js';
 import { Scene, buildStates, bounds } from './engine.js';
 import { esc } from './kit.js';
 import { runPython, highlight, renderOutput } from './runner.js';
@@ -22,13 +23,15 @@ export function renderLesson(root, L, ctx) {
   const seen = new Set();
   root.innerHTML = `
   <article class="lesson">
-    <div class="crumbs"><b>${L.phaseN === 'W' ? '' : `Phase ${esc(L.phaseN)} · `}${esc(L.phaseName)}</b> · Lesson ${esc(L.ref)}</div>
+    <div class="crumbs"><b>${typeof L.phaseN === 'string' ? '' : `Phase ${esc(L.phaseN)} · `}${esc(L.phaseName)}</b> · Lesson ${esc(L.ref)}</div>
     <h1>${esc(L.title)}</h1>
     <p class="lede">${esc(L.sub)}</p>
     <div class="start">
       <div><b class="h">You will be able to</b><ul>${L.learn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div><b class="h">How to use this lesson · about ${esc(L.time)}</b>Work through the layers in order with the tabs below or the Next button. Each layer ends by pointing to the next. Use the depth switch at the top to show fewer layers.</div>
     </div>
+    ${L.plain ? `<div class="plain"><b class="h">In plain words</b><p>${L.plain}</p></div>` : ''}
+    ${L.terms ? `<details class="terms"><summary>New words in this lesson (${L.terms.length})</summary><dl>${L.terms.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${d}</dd></div>`).join('')}</dl></details>` : ''}
     <div class="ltabs" role="tablist" aria-label="Lesson layers" id="layers"></div>
     <section id="layer" aria-live="polite"></section>
   </article>`;
@@ -113,11 +116,11 @@ function code(el, L) {
     const c = L.code[tab];
     const out = OUT[`${L.id}:${tab}`];
     box.innerHTML = `<div class="codebox">
-      <div class="codebar"><span class="why">${esc(c.why)}</span><button class="btn small" type="button" data-copy>Copy</button><button class="btn small primary" type="button" data-run>Run in browser</button></div>
+      <div class="codebar"><span class="why">${esc(c.why)}</span><button class="btn small" type="button" data-copy>Copy</button>${c.colab ? `<a class="btn small primary" href="${colabUrl(L.id, tab)}" target="_blank" rel="noopener">Open in Colab ↗</a>` : '<button class="btn small primary" type="button" data-run>Run in browser</button>'}</div>
       <pre><code>${highlight(c.src)}</code></pre>
       <div class="out" id="o-live" hidden><b>Your run</b><pre></pre></div>
       <div class="out"><b>Output (checked)</b><pre>${renderOutput(out ?? '')}</pre></div>
-      <p class="runnote" id="o-note">Runs with Python in your browser. The checked output above is what this code prints.</p>
+      <p class="runnote" id="o-note">${c.colab ? 'This version uses PyTorch, which is too large to run in a browser. Open it in Google Colab (free, with a GPU) to run and change it. The checked output above is what it printed on our machine; small differences in the last digits are normal.' : 'Runs with Python in your browser. The checked output above is what this code prints.'}</p>
     </div>`;
     document.querySelectorAll('.ctabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === tab)));
   };
@@ -201,4 +204,9 @@ function practice(el, L, ctx) {
   el.querySelector('[data-hint]').addEventListener('click', () => { note.innerHTML = `<b>Hint:</b> ${L.exercise.hint}`; });
   el.querySelector('[data-sol]').addEventListener('click', () => { ta.value = L.exercise.solution; note.textContent = 'Solution loaded. Run and check it, then compare with your own attempt.'; });
   el.querySelector('[data-check]').addEventListener('click', (e) => runInto(ta.value + '\n\n# --- automatic checks ---\n' + L.exercise.check + '\nprint("All checks passed.")', out, note, e.target));
+}
+
+// Colab opens notebooks straight from the GitHub repo (tools/notebooks.mjs writes them).
+export function colabUrl(id, tab) {
+  return `https://colab.research.google.com/github/${COLAB.repo}/blob/${COLAB.branch}/notebooks/${id}-${tab}.ipynb`;
 }

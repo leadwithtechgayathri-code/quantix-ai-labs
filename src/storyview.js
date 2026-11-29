@@ -57,6 +57,7 @@ export function renderStory(root, story, ctx) {
         <p class="beatname" id="s-beat"></p>
         <h3 id="s-title"></h3>
         <div class="body" id="s-body"></div>
+        <div class="think" id="s-think" hidden></div>
         <div class="sctl">
           <button class="btn small" type="button" id="s-play">Pause</button>
           <button class="btn small" type="button" id="s-replay">Replay beat</button>
@@ -70,6 +71,7 @@ export function renderStory(root, story, ctx) {
         <div class="nav"><button class="btn" id="s-prev" type="button">← Back</button><button class="btn primary" id="s-next" type="button">Next →</button></div>
       </div>
     </div>
+    ${story.endCard ? `<section class="endcard"><h2>${esc(story.endCard.h)}</h2><p class="sub">${esc(story.endCard.sub || '')}</p><ol>${story.endCard.items.map(([q, id, code]) => `<li><span>${esc(q)}</span>${!ctx.isReady || ctx.isReady(id) ? `<a href="#${id}">${esc(code)} →</a>` : `<em class="soonl">${esc(code)} · coming soon</em>`}</li>`).join('')}</ol></section>` : ''}
     <div class="cards" style="margin-top:22px">
       ${story.takeaways.map(([h, p]) => `<div class="card"><h3>${esc(h)}</h3><p>${p}</p></div>`).join('')}
     </div>
@@ -133,7 +135,19 @@ export function renderStory(root, story, ctx) {
     };
     raf = requestAnimationFrame(tick);
   }
-  function finish() { paused = true; $('s-play').textContent = 'Play'; $('s-prog').style.width = '100%'; }
+  function finish() { paused = true; $('s-play').textContent = 'Play'; $('s-prog').style.width = '100%'; showThink(); }
+  // ---------- think card: pause on a question, guess, then reveal ----------
+  const guesses = {};
+  function showThink() {
+    const t = B[i].think, box = $('s-think');
+    if (!t) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<b class="th">💭 Think before you go on</b><p>${t.q}</p>
+      <label class="sr" for="s-guess">Your guess</label><textarea id="s-guess" rows="2" placeholder="Type your guess (optional)">${esc(guesses[i] || '')}</textarea>
+      <button class="btn small primary" type="button" id="s-reveal">Reveal</button><div class="ans" id="s-ans" hidden><b>Answer</b>${t.a}</div>`;
+    $('s-guess').addEventListener('input', (e) => { guesses[i] = e.target.value; });
+    $('s-reveal').addEventListener('click', () => { $('s-ans').hidden = false; $('s-reveal').hidden = true; });
+  }
   function enterBeat(j) {
     clearTimers();
     i = (j + B.length) % B.length; seen.add(i);
@@ -149,6 +163,7 @@ export function renderStory(root, story, ctx) {
       finish(); syncLens();
       return;
     }
+    $('s-think').hidden = true;
     applyFrame(0, true);
     paused = false; $('s-play').textContent = 'Pause';
     schedule();

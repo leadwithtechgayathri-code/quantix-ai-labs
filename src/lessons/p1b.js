@@ -648,7 +648,7 @@ const l11 = {
     {
       t: 'The forest votes', b: ['For a new customer, each tree votes (or gives a probability) and the forest averages them. 3 of 4 trees say churn: probability 0.75.', 'Individual mistakes cancel out when the trees are varied.'],
       n: 'Averaging reduces variance without adding much bias.',
-      s: { v: Tl('vote: 3 of 4 say churn\np = 0.75', 9.6, 2.4, { c: 'amber', w: 2.6, d: 1.3, fs: 9.5 }) },
+      s: { v: Tl('vote: 3 of 4\nsay churn\np = 0.75', 9.6, 2.4, { c: 'amber', w: 2.6, d: 1.9, fs: 9.5 }) },
       l: Object.fromEntries([0, 1, 2, 3].map((i) => [`w${i}`, L(`t${i}`, 'v', { c: i === 2 ? 'muted' : 'amber', na: 1 })])),
     },
     {

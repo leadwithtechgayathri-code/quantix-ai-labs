@@ -2,7 +2,7 @@
 import { Scene, buildStates, bounds } from './engine.js';
 import { B, Tl, O, T, Z, L, esc } from './kit.js';
 import { highlight, renderOutput } from './runner.js';
-import { runInto, OUT } from './lessonview.js';
+import { runInto, OUT, colabUrl } from './lessonview.js';
 
 const tabsFor = (P) => [['brief', 'Brief'], ['studio', 'Engineering Studio'], ['build', 'Build L1–L3'], ['stress', 'Stress lab'], ...(P.sandbox ? [['sandbox', 'System design']] : []), ['review', 'Review and deliver']];
 
@@ -35,11 +35,11 @@ export function renderProject(root, P, ctx) {
   const drawTabs = () => { tabsEl.innerHTML = TABS.map(([k, n], i) => `<button type="button" role="tab" data-k="${k}" aria-current="${k === tab}"><span class="ln">${i + 1}</span>${esc(n)}</button>`).join(''); };
   const tick = (key, label) => `<label class="tick"><input type="checkbox" data-c="${esc(key)}" ${checks.has(key) ? 'checked' : ''}><span>${label}</span></label>`;
   const codeBox = (key, c) => `<div class="codebox" data-src="${esc(key)}">
-      <div class="codebar"><span class="why">${esc(c.why)}</span><button class="btn small" type="button" data-copy>Copy</button><button class="btn small primary" type="button" data-run>Run in browser</button></div>
+      <div class="codebar"><span class="why">${esc(c.why)}</span><button class="btn small" type="button" data-copy>Copy</button>${c.colab ? `<a class="btn small primary" href="${colabUrl(P.id, key.split(':')[1])}" target="_blank" rel="noopener">Open in Colab ↗</a>` : '<button class="btn small primary" type="button" data-run>Run in browser</button>'}</div>
       <pre><code>${highlight(c.src)}</code></pre>
       <div class="out" hidden data-live><b>Your run</b><pre></pre></div>
       <div class="out"><b>Output (checked)</b><pre>${renderOutput(OUT[key] ?? '')}</pre></div>
-      <p class="runnote" data-note>Runs with Python in your browser where available. The checked output above is what this code prints.</p>
+      <p class="runnote" data-note>${c.colab ? 'This starter uses PyTorch, which is too large to run in a browser. Open it in Google Colab (free, with a GPU) to run and change it. The checked output above is what it printed on our CPU; small differences are normal.' : 'Runs with Python in your browser where available. The checked output above is what this code prints.'}</p>
     </div>`;
   const pnav = (k) => {
     const i = TABS.findIndex(([x]) => x === k), prev = TABS[i - 1], next = TABS[i + 1];
@@ -105,7 +105,7 @@ export function renderProject(root, P, ctx) {
       return `<div class="lhead"><h2>${num('sandbox')}. System design sandbox</h2><p>${esc(S.sub)}</p></div>
       <div class="howto" style="margin-bottom:12px"><b>How to use</b>${S.howto}</div>
       <div class="sbx">${S.controls.map((c) => `<div class="sbxc"><b>${esc(c.label)}</b><div class="seg" role="group" aria-label="${esc(c.label)}">${c.opts.map(([val, lab]) => `<button type="button" data-sb="${c.id}" data-v="${esc(String(val))}" aria-pressed="${String(val) === String(v[c.id])}">${esc(lab)}</button>`).join('')}</div>${c.help ? `<small>${esc(c.help)}</small>` : ''}</div>`).join('')}</div>
-      <figure class="stage" style="aspect-ratio:16/7"><svg id="sb-svg" role="img" aria-label="Nightly scoring pipeline"></svg></figure>
+      <figure class="stage" style="aspect-ratio:16/7"><svg id="sb-svg" role="img" aria-label="${esc(S.aria || 'Nightly scoring pipeline')}"></svg></figure>
       <div class="fb ${r.ok ? 'ok' : 'no'}" style="margin:12px 0"><b>${r.ok ? 'Meets the targets' : 'Misses a target'}</b>${esc(r.verdict)}</div>
       <div class="tablewrap"><table class="cmp"><thead><tr><th>Measure</th><th>Value</th><th>Target</th></tr></thead><tbody>
         ${r.rows.map(([h, val, tgt, bad]) => `<tr><th>${esc(h)}</th><td class="${bad ? 'badc' : 'goodc'}">${esc(val)}</td><td>${esc(tgt)}</td></tr>`).join('')}
@@ -186,7 +186,7 @@ export function renderProject(root, P, ctx) {
       const [o, cons, kind] = P.decision.opts[+dec.dataset.dec];
       root.querySelectorAll('[data-dec]').forEach((x) => x.classList.toggle('picked', x === dec));
       const fb = root.querySelector('#decfb'); fb.hidden = false; fb.className = 'fb ' + (kind === 'good' ? 'ok' : 'no');
-      fb.innerHTML = `<b>Next monthly review:</b> ${esc(cons)}${kind === 'good' ? '' : ' Try another option to compare.'}`;
+      fb.innerHTML = `<b>${esc(P.decision.when || 'Next monthly review')}:</b> ${esc(cons)}${kind === 'good' ? '' : ' Try another option to compare.'}`;
       return;
     }
     const box = e.target.closest('[data-src]');

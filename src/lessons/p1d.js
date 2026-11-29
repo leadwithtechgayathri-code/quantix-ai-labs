@@ -13,12 +13,12 @@ const l18 = {
     {
       t: 'Sixteen weeks of saree orders', b: ['Weekly orders (hundreds) for Sarees. They rise steadily, wobble in a 4-week pattern, and jump in the two weeks before Diwali.'],
       n: 'Bars run left to right in time; the last two are festival weeks.',
-      s: mg(bars('w', WEEKS.map((v) => v / 40), { x: 0, y: 0, dx: 0, dy: -0.6, w: 0.45, d: 0.45, c: 'blue' }), { w14: { c: 'amber' }, w15: { c: 'amber' }, fl: T('Diwali', 0.9, -8.7, { z: 3.4, fs: 11.5, b: 1, c: 'amber' }) }),
+      s: mg(bars('w', WEEKS.map((v) => v / 40), { x: 0, y: 0, dx: 0, dy: -0.6, w: 0.45, d: 0.45, c: 'blue' }), { w14: { c: 'amber' }, w15: { c: 'amber' }, fl: T('Diwali', 0.9, -8.7, { z: 4.2, fs: 11.5, b: 1, c: 'amber' }) }),
     },
     {
       t: 'Pull the series apart', b: ['A series is roughly <b>level + trend + seasonality + events + noise</b>. Here: a level near 55, a trend of about +1.5 a week, a 4-week cycle (month-end pay days), and the festival lift.', 'Naming the parts tells you which features a model needs.'],
       n: 'Festival dates move each year; encode them as "weeks until Diwali", not as a week number.',
-      s: { tr: T('trend +1.5 / week · 4-week cycle · festival lift', 2.4, -2.4, { z: 0, fs: 12.5, b: 1, c: 'violet' }) },
+      s: { tr: T('trend +1.5 / week · 4-week cycle · festival lift', 3.8, -1.4, { z: 0, fs: 12.5, b: 1, c: 'violet' }) },
     },
     {
       t: 'Always start with naive baselines', b: ['<b>Naive</b>: next week = this week. <b>Seasonal naive</b>: next week = the same week last cycle (or last year’s Diwali week). <b>Moving average</b> of recent weeks.', 'Many expensive models fail to beat seasonal naive. Measure it first.'],
@@ -302,7 +302,7 @@ const l20 = {
     {
       t: 'Find the main directions', b: ['PCA (from P0.13) finds new axes, the principal components, ordered by how much of the data’s spread each captures. The first follows the strongest pattern, such as "overall activity".'],
       n: 'Each component is a weighted mix of the original features.',
-      s: { pc1: B('PC1\noverall activity', 6.4, -2.8, { c: 'green', w: 2.0, d: 1.0, h: 1.4, fs: 9.5 }), pc2: B('PC2\nspend vs frequency', 8.6, -1.2, { c: 'green', w: 2.0, d: 1.0, h: 0.8, fs: 9 }) },
+      s: { pc1: B('PC1\noverall\nactivity', 6.4, -2.8, { c: 'green', w: 2.0, d: 1.4, h: 1.4, fs: 9.5 }), pc2: B('PC2\nspend vs\nfrequency', 8.6, -1.0, { c: 'green', w: 2.0, d: 1.4, h: 0.8, fs: 9 }) },
       l: { a: L('f5', 'pc1', { c: 'muted', na: 1 }), b: L('f11', 'pc2', { c: 'muted', na: 1 }) },
     },
     {
@@ -433,7 +433,7 @@ const l21 = {
     {
       t: 'Settings the model cannot learn', b: ['Coefficients are learned from data. Tree depth, learning rate, number of trees and C are chosen before training: hyperparameters.', 'Defaults are a starting point, not an answer.'],
       n: 'Parameters: learned. Hyperparameters: chosen by you, using validation data.',
-      s: { p: Tl('parameters\nlearned by fit()', 0, 0, { top: 1, c: 'blue', w: 2.4, d: 1.2, fs: 9.5 }), h: Tl('hyperparameters\nchosen before fit()', 3.6, 0, { top: 1, c: 'amber', w: 2.6, d: 1.2, fs: 9.5 }) },
+      s: { p: Tl('parameters\nlearned by\nfit()', 0, 0, { top: 1, c: 'blue', w: 2.6, d: 1.9, fs: 9.5 }), h: Tl('hyperparameters\nchosen before\nfit()', 3.8, 0, { top: 1, c: 'amber', w: 2.8, d: 1.9, fs: 9.5 }) },
     },
     {
       t: 'Grid search', b: ['Try every combination: 4 depths × 3 learning rates × 5 tree counts = 60 settings. With 5-fold cross-validation that is <b>300 training runs</b>.', 'Grids are thorough but explode with more hyperparameters.'],
@@ -572,26 +572,26 @@ const l22 = {
       t: 'Two codebases drift apart', b: ['Data scientists scale and encode features in a notebook; engineers rewrite the same steps for the nightly job. One rounds differently, or forgets an encoding, and predictions go quietly wrong.', 'This is train/serve skew.'],
       n: 'The fix is one object that does everything, used in both places.',
       warn: true,
-      s: { nb: Tl('notebook\nscale · encode · model', 0, 0, { top: 1, c: 'blue', w: 2.6, d: 1.3, fs: 9.5 }), job: Tl('nightly job\nrewritten by hand', 0, 3.0, { top: 1, c: 'coral', w: 2.6, d: 1.3, fs: 9.5 }) },
+      s: { nb: Tl('notebook\nscale, encode,\nmodel', 0, 0, { top: 1, c: 'blue', w: 2.8, d: 2.0, fs: 9.5 }), job: Tl('nightly job\nrewritten\nby hand', 0, 3.0, { top: 1, c: 'coral', w: 2.8, d: 2.0, fs: 9.5 }) },
     },
     {
       t: 'One pipeline object', b: ['A Pipeline chains steps: impute missing values, scale numbers, one-hot encode cities, then the model. fit() learns every step from training data only; predict() applies every step the same way.', 'Save it once (joblib) and load the same file in the nightly job.'],
       n: 'Pipelines also make cross-validation leakage-proof (P1.16).',
       clear: true,
-      s: { i: B('impute', 0, 0, { c: 'teal', w: 1.3, d: 1.1, h: 0.6, fs: 10 }), sc: B('scale +\none-hot', 2.4, 0, { c: 'teal', w: 1.4, d: 1.1, h: 0.6, fs: 9.5 }), m: B('model', 4.8, 0, { c: 'brand', w: 1.3, d: 1.1, h: 0.9, fs: 11 }), f: Tl('churn_model.joblib', 7.6, 0, { top: 1, c: 'green', w: 2.6, d: 1.0, fs: 9.5 }), z: Z('Pipeline', 2.4, 0, 6.6, 2.2, { c: 'violet' }) },
+      s: { i: B('impute', 0, 0, { c: 'teal', w: 1.3, d: 1.1, h: 0.6, fs: 10 }), sc: B('scale +\none-hot', 2.4, 0, { c: 'teal', w: 1.4, d: 1.1, h: 0.6, fs: 9.5 }), m: B('model', 4.8, 0, { c: 'brand', w: 1.3, d: 1.1, h: 0.9, fs: 11 }), f: Tl('churn_model\n.joblib', 7.6, 0, { top: 1, c: 'green', w: 2.4, d: 1.4, fs: 9.5 }), z: Z('Pipeline', 2.4, 0, 6.6, 2.2, { c: 'violet' }) },
       l: { a: L('i', 'sc', { flow: 1 }), b: L('sc', 'm', { flow: 1 }), c: L('m', 'f', { flow: 1, c: 'green', t: 'save' }) },
     },
     {
       t: 'Global view: what the model uses', b: ['Permutation importance: shuffle one feature on test data and see how much the score drops. Partial dependence: how predicted risk changes as one feature changes, averaging over the others.', 'Here, risk rises steeply after 45 days without an order.'],
       n: 'These describe the model, not the causes of churn.',
       clear: true,
-      s: mg(bars('pd', [0.4, 0.5, 0.6, 0.8, 1.4, 2.0, 2.3, 2.4], { x: 0, y: 0, dx: 0, dy: -0.8, w: 0.55, d: 0.55, c: 'violet', labels: ['0 d', '', '30', '', '60', '', '90', ''] }), { pl: T('partial dependence on days since last order', 1.4, -3.0, { z: 3.4, fs: 12, b: 1 }) }),
+      s: mg(bars('pd', [0.4, 0.5, 0.6, 0.8, 1.4, 2.0, 2.3, 2.4], { x: 0, y: 0, dx: 0, dy: -0.8, w: 0.55, d: 0.55, c: 'violet', labels: ['0 d', '', '30', '', '60', '', '90', ''] }), { pl: T('partial dependence on days since last order', 2.8, 0.4, { z: 0, fs: 12, b: 1 }) }),
     },
     {
       t: 'Local view: why this customer?', b: ['For Priya, start from the average customer’s risk (8%) and add each feature’s contribution: two late deliveries push it up most, then 52 days without an order and an open support ticket; three years as a customer pulls it down a little. Total ≈ 52% (the code tab computes it).', 'This is the idea behind SHAP values: contributions that add up to the prediction.'],
       n: 'Read from the bottom up. Coral bars push risk up; green pull it down.',
       clear: true,
-      s: { base: Tl('average customer: 8%', 1.3, 4.0, { top: 1, c: 'slate', w: 2.6, d: 1.0, fs: 10 }), c1: Tl('late deliveries ↑↑', 2.1, 2.3, { top: 1, c: 'coral', w: 4.2, d: 1.0, fs: 10 }), c2: Tl('52 days, no order ↑', 1.5, 0.6, { top: 1, c: 'coral', w: 3.0, d: 1.0, fs: 10 }), c3: Tl('open ticket ↑', 1.0, -1.1, { top: 1, c: 'coral', w: 2.0, d: 1.0, fs: 10 }), c4: Tl('3 years ↓', 0.75, -2.8, { top: 1, c: 'green', w: 1.5, d: 1.0, fs: 10 }), tot: Tl('Priya: 52%', 1.6, -4.5, { top: 1, c: 'amber', w: 3.2, d: 1.0, fs: 11 }) },
+      s: { base: Tl('average\ncustomer 8%', 1.3, 4.0, { top: 1, c: 'slate', w: 2.6, d: 1.5, fs: 10 }), c1: Tl('late deliveries ↑↑', 2.1, 2.3, { top: 1, c: 'coral', w: 4.2, d: 1.5, fs: 10 }), c2: Tl('52 days,\nno order ↑', 1.5, 0.6, { top: 1, c: 'coral', w: 3.0, d: 1.5, fs: 10 }), c3: Tl('open\nticket ↑', 1.0, -1.1, { top: 1, c: 'coral', w: 2.0, d: 1.5, fs: 10 }), c4: Tl('3 yrs ↓', 0.75, -2.8, { top: 1, c: 'green', w: 1.5, d: 1.5, fs: 10 }), tot: Tl('Priya: 52%', 1.6, -4.5, { top: 1, c: 'amber', w: 3.2, d: 1.5, fs: 11 }) },
     },
     {
       t: 'One sentence for the agent', b: ['The retention agent does not need charts. Turn the top contributions into a sentence: "High risk mainly because of two late deliveries and no order for 52 days."', 'An explanation the agent can act on (apologise, guarantee delivery) is the real deliverable.'],

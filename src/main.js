@@ -42,10 +42,15 @@ import { LOADERS, MANIFEST } from './phases/manifest.js';
   const keyOf = (id) => id.split('-')[0];
   // reading order: story, lessons, project, phase by phase
   const NAV = [];
+  // a bridge module (ph.inside) is read inside its phase: story, bridge, lessons, project
+  const bridgeOf = (ph) => PHASES.find((b) => b.inside === ph.n);
   for (const ph of PHASES) {
+    if (ph.inside !== undefined) continue;
     const st = Object.values(EXTRAS).find((e) => e.kind === 'story' && e.phaseN === ph.n);
     const pj = Object.values(EXTRAS).find((e) => e.kind === 'project' && e.phaseN === ph.n);
+    const br = bridgeOf(ph);
     if (st) NAV.push(st);
+    if (br) NAV.push(...READY.filter((x) => x.ph === br));
     NAV.push(...READY.filter((x) => x.ph === ph));
     if (pj) NAV.push(pj);
   }
@@ -84,16 +89,20 @@ import { LOADERS, MANIFEST } from './phases/manifest.js';
     const cur = view.id && (ORDER.find((x) => x.id === view.id)?.ph.n ?? EXTRAS[view.id]?.phaseN);
     let html = '';
     for (const ph of PHASES) {
+      if (ph.inside !== undefined) continue;                              // shown inside its phase
       if (!ORDER.some((x) => x.ph === ph && x.ready)) continue;          // unreleased phases live on the roadmap only
       const items = ORDER.filter((x) => x.ph === ph && (!q || x.title.toLowerCase().includes(q)));
       if (!items.length) continue;
       const ready = items.filter((x) => x.ready).length;
-      const open = q || ph.n === cur || (cur === undefined && ph.n === 0);
+      const open = q || ph.n === cur || bridgeOf(ph)?.n === cur || (cur === undefined && ph.n === 0);
       html += `<details ${open ? 'open' : ''}><summary><span class="pn ${ready ? '' : 'lock'}">${ph.n}</span><span>${esc(ph.name)}<small>${ph.titles.length} lessons · ${ready ? `${ready} ready` : `release ${ph.release}`}</small></span></summary><div class="ls">`;
       const st = !q && Object.values(EXTRAS).find((e) => e.kind === 'story' && e.phaseN === ph.n);
       const pj = !q && Object.values(EXTRAS).find((e) => e.kind === 'project' && e.phaseN === ph.n);
       const ex = (e) => `<a href="#${e.id}" class="extra" ${e.id === view.id ? 'aria-current="page"' : ''}><span class="n">${e.short}</span><span>${esc(e.title.replace(/^(Story|Project): /, ''))}</span></a>`;
       if (st) html += ex(st);
+      const br = bridgeOf(ph);
+      const bitems = br ? ORDER.filter((x) => x.ph === br && x.ready && (!q || x.title.toLowerCase().includes(q))) : [];
+      if (bitems.length) html += `<p class="sub">${esc(br.name)}</p>` + bitems.map((x) => `<a href="#${x.id}" class="${done.has(x.id) ? 'done' : ''}" ${x.id === view.id ? 'aria-current="page"' : ''}><span class="n">${x.code}</span><span>${esc(x.title)}</span></a>`).join('') + (items.some((x) => x.ready) ? `<p class="sub">${esc(ph.name)}</p>` : '');
       for (const x of items) html += x.ready ? `<a href="#${x.id}" class="${done.has(x.id) ? 'done' : ''}" ${x.id === view.id ? 'aria-current="page"' : ''}><span class="n">${x.code}</span><span>${esc(x.title)}</span></a>` : `<span><span class="n">${x.code}</span><span>${esc(x.title)}</span></span>`;
       if (pj) html += ex(pj);
       if (ready < items.length && !q) html += `<p class="soon">Greyed lessons arrive in release ${ph.release}.</p>`;
@@ -113,7 +122,7 @@ import { LOADERS, MANIFEST } from './phases/manifest.js';
     view = { id, layer: 'concept', api: null, kind: E.kind };
     store.set('last', id);
     document.title = `${E.title} · Quantix AI Labs`;
-    const ctx = neighbours(id);
+    const ctx = { ...neighbours(id), isReady: (x) => READYSET.has(x) };
     view.api = (E.kind === 'story' ? renderStory : renderProject)($('#main'), E.data, ctx);
     renderToc();
     window.scrollTo(0, 0);
@@ -134,8 +143,8 @@ import { LOADERS, MANIFEST } from './phases/manifest.js';
     <section class="sec" id="roadmap"><div class="sec-in">
       <p class="kicker">The roadmap</p><h2>Nine phases, one growing project</h2>
       <div class="intro"><p>Phases build on each other. Each one adds a feature to ShopSense, an AI-powered e-commerce platform, built to industry standards: make it work, make it robust, make it scale.</p>
-      <div class="howto"><b>Available now</b>Phases 0 and 1 in full, each with its story scene, every lesson and its ShopSense project, plus an optional 10-lesson Python warm-up for anyone new to Python. Greyed phases are planned and arrive release by release.</div></div>
-      <div class="roadmap">${PHASES.filter((p) => p.n !== 'W').map((p) => {
+      <div class="howto"><b>Available now</b>Phases 0 to 4 in full, from foundations to generative AI, each with its story scene, every lesson and its ShopSense project, plus short maths bridges where a phase needs them and an optional 10-lesson Python warm-up for anyone new to Python. Greyed phases are planned and arrive release by release.</div></div>
+      <div class="roadmap">${PHASES.filter((p) => p.n !== 'W' && p.inside === undefined).map((p) => {
         const items = ORDER.filter((x) => x.ph === p), ready = items.filter((x) => x.ready), first = ready[0];
         const n = items.filter((x) => done.has(x.id)).length;
         const inner = `<span class="rel">${ready.length ? `${ready.length} of ${items.length} ready` : `release ${p.release}`}</span><div class="k">Phase ${p.n} · ${items.length} lessons</div><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p>${ready.length ? `<div class="meter" aria-hidden="true"><i style="width:${(n / items.length) * 100}%"></i></div>` : ''}<div class="proj"><b>Project:</b> ShopSense ${esc(p.project)}</div>`;

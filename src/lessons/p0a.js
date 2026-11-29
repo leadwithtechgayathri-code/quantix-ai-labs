@@ -655,7 +655,7 @@ const l5 = {
     {
       t: 'Orders arrive in mixed order', b: ['Six orders from three categories, in the order they happened.'],
       n: 'Colour shows each order’s category.',
-      s: row('o', ['Sarees 1299', 'Phones 8999', 'Sarees 2499', 'Bedsheets 799', 'Phones 15999', 'Sarees 1899'], { x: 0, y: 0, dx: 1.9, c: 'blue', w: 1.7, d: 0.85, fs: 8.5 }),
+      s: row('o', ['Sarees\n1299', 'Phones\n8999', 'Sarees\n2499', 'Bedsheets\n799', 'Phones\n15999', 'Sarees\n1899'], { x: 0, y: 0, dx: 2.2, c: 'blue', w: 2.0, d: 1.25, fs: 8.5 }),
     },
     {
       t: 'groupby sorts rows into groups', b: ['<code>df.groupby("category")</code> splits the rows into one group per category. Nothing is calculated yet; the rows are just sorted into bins.'],
@@ -675,14 +675,14 @@ const l5 = {
       t: 'Join adds columns from another table', b: ['A products table has each product’s brand. <code>orders.merge(products, on="product_id")</code> matches rows by the key and adds the brand to every order.'],
       n: 'Lines connect matching keys. Each order should find exactly one product.',
       clear: true,
-      s: { ...row('k', ['P1', 'P2', 'P1'], { x: 0, y: 0, dx: 0, dy: 1.6, c: 'blue', w: 1.2, d: 0.9, fs: 10 }), ...row('p', ['P1 · Kanchi', 'P2 · Nova'], { x: 5.6, y: 0.8, dx: 0, dy: 1.6, c: 'violet', w: 2.2, d: 0.9, fs: 9.5 }), ol: T('orders', -1.4, -1.4, { fs: 12, c: 'muted' }), pl: T('products', 4.4, -0.8, { fs: 12, c: 'muted' }) },
+      s: { ...row('k', ['P1', 'P2', 'P1'], { x: 0, y: 0, dx: 0, dy: 1.6, c: 'blue', w: 1.2, d: 0.9, fs: 10 }), ...row('p', ['P1 · Kanchi', 'P2 · Nova'], { x: 5.6, y: 0.8, dx: 0, dy: 1.6, c: 'violet', w: 2.4, d: 1.25, fs: 9.5 }), ol: T('orders', -1.4, -1.4, { fs: 12, c: 'muted' }), pl: T('products', 4.4, -0.8, { fs: 12, c: 'muted' }) },
       l: { j0: L('k0', 'p0', { c: 'muted', na: 1 }), j1: L('k1', 'p1', { c: 'muted', na: 1 }), j2: L('k2', 'p0', { c: 'muted', na: 1 }) },
     },
     {
       t: 'Duplicate keys multiply rows', b: ['If the products table accidentally lists P1 twice, every P1 order matches twice. Three orders become five rows, and revenue is overstated.', 'Pass <code>validate="many_to_one"</code> so pandas raises an error instead.'],
       n: 'This silent "join explosion" is one of the most common reporting bugs.',
       warn: true,
-      s: { p2: Tl('P1 · Kanchi (again)', 5.6, 4.0, { c: 'coral', w: 2.2, d: 0.9, fs: 9, hl: 1 }) },
+      s: { p2: Tl('P1 · Kanchi\n(again)', 5.6, 4.0, { c: 'coral', w: 2.4, d: 1.25, fs: 9, hl: 1 }) },
       l: { j3: L('k0', 'p2', { c: 'coral', na: 1 }), j4: L('k2', 'p2', { c: 'coral', na: 1 }) },
     },
   ],
