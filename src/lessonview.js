@@ -59,19 +59,27 @@ export function renderLesson(root, L, ctx) {
 }
 
 // ---------- 1. Concept: step-through animation ----------
+const LEVELS = { f: 'Fresher', i: 'Intermediate', a: 'Advanced' };       // optional per-step level badge (step.lv)
 function concept(el, L, ctx) {
   el.innerHTML = `<div class="player">
     <figure class="stage"><span class="badge" id="c-badge"></span><svg id="c-svg" role="img" aria-label="${esc(L.title)} diagram"></svg>
       ${L.legend ? `<div class="legend">${L.legend.map(([c, t]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join('')}</div>` : ''}</figure>
     <div class="panel" aria-live="polite">
       <div class="dots" id="c-dots" role="group" aria-label="Steps"></div>
-      <h3 id="c-title"></h3><div class="body" id="c-body"></div>
+      <span class="lvl" id="c-lvl" hidden></span><h3 id="c-title"></h3><div class="body" id="c-body"></div>
       <div class="nav"><button class="btn" id="c-prev" type="button">← Back</button><button class="btn primary" id="c-next" type="button">Next step →</button></div>
       <p class="hint">Use ← and → keys to step.</p>
     </div></div>`;
   const states = buildStates(L.steps);
   const all = bounds(states);
-  const vbs = states.map((st) => (st.focus ? bounds([st], st.focus) : all));
+  // autoFocus (opt-in per lesson): frame each step on its own objects, never tighter than 60% of the whole scene
+  const fit = (vb) => {
+    const minW = Math.max(all[2] * 0.6, 520);
+    if (vb[2] >= minW) return vb;
+    const k = minW / vb[2], cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2;
+    return [cx - minW / 2, cy - (vb[3] * k) / 2, minW, vb[3] * k];
+  };
+  const vbs = states.map((st) => (st.focus ? bounds([st], st.focus) : L.autoFocus ? fit(bounds([st])) : all));
   const sc = new Scene($('#c-svg', el));
   sc.frame(vbs[0]);
   let i = 0;
@@ -80,7 +88,9 @@ function concept(el, L, ctx) {
     const s = L.steps[i];
     sc.show(states[i], { vb: vbs[i], dur: 800 });
     $('#c-badge', el).textContent = `Step ${i + 1} of ${L.steps.length}`;
-    $('#c-dots', el).innerHTML = L.steps.map((_, j) => `<button type="button" data-i="${j}" class="${seen.has(j) ? 'seen' : ''}" ${j === i ? 'aria-current="step"' : ''} aria-label="Step ${j + 1}">${j + 1}</button>`).join('');
+    $('#c-dots', el).innerHTML = L.steps.map((st, j) => `<button type="button" data-i="${j}" class="${seen.has(j) ? 'seen' : ''}${st.lv ? ` lv-${st.lv}` : ''}" ${j === i ? 'aria-current="step"' : ''} aria-label="Step ${j + 1}${st.lv ? `, ${LEVELS[st.lv]}` : ''}">${j + 1}</button>`).join('');
+    const lvl = $('#c-lvl', el);
+    lvl.hidden = !s.lv; if (s.lv) { lvl.className = `lvl lv-${s.lv}`; lvl.textContent = LEVELS[s.lv]; }
     $('#c-title', el).textContent = s.t;
     $('#c-body', el).innerHTML = s.b.map((p) => `<p>${p}</p>`).join('') + (s.n ? `<div class="notice${s.warn ? ' warn' : ''}"><b>What to notice</b>${s.n}</div>` : '');
     $('#c-prev', el).disabled = i === 0;
