@@ -1,9 +1,9 @@
 // What the announcement ribbon says about the next release.
 // When the next release is live, put its address in url and the ribbon becomes a link.
 export const NEXT = {
-  text: 'Coming next: Phase 5 · LLM engineering',
+  text: 'Coming next: Phase 11 · Frontier and specialisations',
   url: '',
-  cta: 'Open LLM engineering',
+  cta: 'Open Frontier and specialisations',
 };
 
 // Where "Open in Colab" finds its notebooks: the GitHub repo and branch Vercel publishes.

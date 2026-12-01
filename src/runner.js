@@ -36,7 +36,7 @@ export async function runPython(code, status = () => {}) {
     throw new Error('unavailable');
   }
   // import name → Pyodide package name
-  const PKG = { numpy: 'numpy', pandas: 'pandas', matplotlib: 'matplotlib', scipy: 'scipy', sympy: 'sympy', duckdb: 'duckdb', sklearn: 'scikit-learn' };
+  const PKG = { numpy: 'numpy', pandas: 'pandas', matplotlib: 'matplotlib', scipy: 'scipy', sympy: 'sympy', duckdb: 'duckdb', sklearn: 'scikit-learn', yaml: 'pyyaml' };
   const need = Object.keys(PKG).filter((m) => new RegExp(`\\b(import|from)\\s+${m}`).test(code)).map((m) => PKG[m]);
   try {
     if (need.length) { status(`Loading ${need.join(', ')}…`); await py.loadPackage(need); }

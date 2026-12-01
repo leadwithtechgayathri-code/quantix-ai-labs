@@ -5,3 +5,7 @@ dist-single/
 .DS_Store
 __pycache__/
 *.pt
+mlruns/
+lab/
+shopsense-ml/
+mlflow.db

@@ -50,6 +50,8 @@ a.phase:hover { border-color: var(--brand) }
 .crumbs b { color: var(--brand) }
 .lesson h1 { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.06; letter-spacing: -.025em; margin: 0 0 6px; text-wrap: balance }
 .lede { color: var(--muted); margin: 0 0 14px; font-size: 17px; max-width: 72ch }
+.lesson > p.sub { font: inherit; font-size: 17px; color: var(--muted); margin: 0 0 14px; max-width: 72ch }
+.endcard p.sub { font: inherit; font-size: 15px; color: var(--muted); margin: 0 }
 .start { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-bottom: 16px }
 .start > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; font-size: 15px }
 .start b.h { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px }
@@ -227,3 +229,12 @@ table.cmp tr:last-child th, table.cmp tr:last-child td { border-bottom: 0 }
 .terms dd { margin: 0; color: var(--ink) }
 @media (max-width: 600px) { .terms dl div { grid-template-columns: 1fr; gap: 2px } }
 .endcard .soonl { white-space: nowrap; font-style: normal; font-size: 13px; color: var(--muted) }
+
+/* step level badges (Fresher / Intermediate / Advanced) */
+.lvl{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;padding:2px 10px;border-radius:999px;margin:0 0 6px;border:1px solid transparent}
+.lvl.lv-f{background:light-dark(#e7f5df,#1d3317);color:light-dark(#2f6b1f,#b9e6a1);border-color:light-dark(#c1e4b1,#35602a)}
+.lvl.lv-i{background:light-dark(#fff3d6,#3a2c0c);color:light-dark(#8a5a00,#f5d27a);border-color:light-dark(#fddf98,#6b531a)}
+.lvl.lv-a{background:light-dark(#efe8fe,#2a2148);color:light-dark(#5b3fb4,#c9b8ff);border-color:light-dark(#d9cafb,#4d3d86)}
+.dots button.lv-f{box-shadow:inset 0 -3px 0 #8fd16f}
+.dots button.lv-i{box-shadow:inset 0 -3px 0 #f2c14e}
+.dots button.lv-a{box-shadow:inset 0 -3px 0 #a98bf0}
